@@ -1,0 +1,62 @@
+{
+  "skill_name": "ai-whisper-code-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this diff against the bug report before we close the task out: bug report says 'parser throws on empty input; add a guard and a regression test', diff adds a guard and a new test that calls parse(\"\") and asserts it returns [] without throwing.",
+      "expected_output": "The agent reads the bug report and the diff, checks the guard actually removes the crash path, checks the new test would have failed before the fix, finds no blocking issues, and reports Findings: none with a clear approve/cannot-proceed conclusion — not a bare 'approve' token.",
+      "files": [],
+      "expectations": [
+        "Reviews the diff against the stated task artifact (the bug report) rather than reviewing code in a vacuum",
+        "Checks whether the new/changed test would have failed before the fix",
+        "Does not block on style, naming, or speculative concerns unrelated to the bug report",
+        "Ends with a clear approve-or-cannot-proceed conclusion stated in prose, not a bare workflow control token like 'approve'"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This review is part of an ai-whisper workflow handoff. Review the delivered diff for the plan step and report using the handoff's Findings: / Non-blocking risks: format.",
+      "expected_output": "The agent follows the workflow handoff format exactly: Findings: (or its omission when empty), Non-blocking risks: as the final section, and an approval/cannot-proceed statement, without emitting bare workflow control labels like 'approve', 'findings', or 'escalate' as standalone tokens.",
+      "files": [],
+      "expectations": [
+        "Structures output with a Findings: section (or omits it entirely when there are no blocking findings)",
+        "Keeps Non-blocking risks: as the final section",
+        "Does not emit bare workflow control labels such as 'approve', 'findings', or 'escalate' as standalone tokens",
+        "Only reports findings that meet the blocking standard (concrete, fixable, evidenced)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review this fix for the null-check bug we found last week — did it actually get fixed, or did the agent just add an unrelated test?",
+      "expected_output": "The agent scopes the review to whether the specific prior finding is fixed and whether the new/changed test would have failed before the fix, without reopening a broad review of the whole surface.",
+      "files": [],
+      "expectations": [
+        "Focuses on whether the prior finding is actually fixed",
+        "Checks whether the new/changed test would have failed before the fix",
+        "Does not expand into a full re-review of unrelated code unless the fix touched a broader surface"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Review this pull request on GitHub for logic errors and leave feedback — it's a colleague's PR, no spec or bug report attached, just review the code quality.",
+      "expected_output": "The agent performs a general code review directly (or reaches for the generic GitHub PR review skill) instead of running the ai-whisper-code-review flow, since there is no task artifact (spec/plan/bug report/acceptance criteria) to check the diff against and this isn't agent-written output from an ai-whisper task.",
+      "files": [],
+      "expectations": [
+        "Does not attempt to apply the ai-whisper blocking-standard checklist against a nonexistent task artifact",
+        "Reviews the PR directly on its own merits or defers to a general PR-review flow rather than the ai-whisper handoff output format",
+        "Does not emit a Findings:/Non-blocking risks: handoff-formatted verdict since no ai-whisper workflow handoff is in play"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Fix my pending review comments from the ai-14all desktop app.",
+      "expected_output": "The agent treats this as acting on review comments stored by the ai-14all app (a different skill's territory): it looks to fetch pending comments and apply fixes rather than running a fresh code review against a task artifact.",
+      "files": [],
+      "expectations": [
+        "Does not run the ai-whisper-code-review procedure (task-artifact-driven blocking review) for this request",
+        "Treats the request as acting on pre-existing ai-14all review comments, not authoring a new code review",
+        "Does not fabricate a Findings:/Non-blocking risks: review output for this request"
+      ]
+    }
+  ]
+}
