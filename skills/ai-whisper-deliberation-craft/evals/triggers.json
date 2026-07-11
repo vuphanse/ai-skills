@@ -16,7 +16,7 @@
     { "query": "Start a deliberation on docs/idea.md.", "should_trigger": false },
     { "query": "Kick off the deliberation workflow on this seed file.", "should_trigger": false },
     { "query": "Run deliberation on this idea.", "should_trigger": false },
-    { "query": "/aiw-deliberation docs/seed.md", "should_trigger": false },
+    { "query": "$aiw-deliberation docs/seed.md", "should_trigger": false },
     { "query": "Help me brainstorm ideas for our next product feature.", "should_trigger": false },
     { "query": "What are the pros and cons of moving to microservices?", "should_trigger": false },
     { "query": "Pause the deliberation workflow, I need to fix something.", "should_trigger": false },

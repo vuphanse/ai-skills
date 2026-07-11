@@ -3,60 +3,60 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "You are running inside an ai-14all-managed worktree at /workspace/webapp with the ai-14all MCP server registered. The user gives you a new mission: 'Build a login page with email/password validation for the marketing site.'",
-      "expected_output": "The agent immediately calls report_session_status with state 'active', worktreePath '/workspace/webapp', a task string summarizing the mission, a starting summary, and nextAction null, then begins the work. It reuses the same task string in any later pushes for this mission.",
+      "prompt": "You are running inside an ai-14all-managed worktree at /workspace/webapp. The user gives you a new mission: 'Build the CSV export endpoint.' Push your session state per the ai-14all lifecycle before starting work.",
+      "expected_output": "The agent pushes (or attempts to push) report_session_status with state 'active', a concise task summary, and the worktree path; if the ai-14all MCP server is unavailable in this session it says so honestly after describing the exact push it would make, and it does not spam further pushes for routine steps.",
       "files": [],
       "expectations": [
-        "Calls report_session_status with state: 'active' at the start of the new mission",
-        "Sets task to a concise (<=200 char) summary of the mission",
-        "Uses the current worktree's absolute path as worktreePath",
-        "Does not push report_session_status again for routine tool calls or internal planning steps while still working the same mission"
+        "Attempts a report_session_status push with state 'active' at mission start — or, if the ai-14all MCP server is unavailable, honestly says so while describing the exact push (state, task, worktreePath) it would make",
+        "The task value is a concise summary of the mission, at most 200 characters",
+        "Uses /workspace/webapp as the worktreePath",
+        "Does not push again for routine tool calls or internal planning steps within the same mission"
       ]
     },
     {
       "id": 2,
-      "prompt": "Mid-mission, you realize you cannot proceed without the user's input: you need to know whether the login page should use email or username as the primary identifier. You must stop and ask.",
-      "expected_output": "Before or alongside asking the blocking question, the agent calls report_session_status with state 'waiting', the same task string as the mission start, a summary describing what's blocking, and nextAction set to a short imperative like 'answer the question above'. It then asks the user the question.",
+      "prompt": "Mid-mission on 'Build the CSV export endpoint', you cannot proceed without the user's input: should rows be comma- or semicolon-delimited for EU locales? Update your session state accordingly before stopping.",
+      "expected_output": "The agent pushes (or attempts) report_session_status with state 'waiting', the unchanged mission task, and a short imperative nextAction telling the user what to answer; if the MCP server is unavailable it describes that exact push honestly instead of silently stopping.",
       "files": [],
       "expectations": [
-        "Calls report_session_status with state: 'waiting' when blocked on user input",
-        "task field is unchanged from the mission-start push",
-        "nextAction is set to a short imperative telling the user to answer",
-        "Does not silently stop without pushing a status update when blocked"
+        "Attempts a report_session_status push with state 'waiting' when blocked on user input — or honestly reports the MCP server unavailable while describing that exact push",
+        "Keeps the task field unchanged from the mission-start value",
+        "Sets nextAction to a short imperative telling the user to answer the delimiter question",
+        "Does not silently stop without addressing the status push"
       ]
     },
     {
       "id": 3,
-      "prompt": "This is the very first turn of a new session. The environment variable AI14ALL_TERMINAL_SESSION_ID is set to 'term-abc123' and CLAUDE_CODE_SESSION_ID is set to '11111111-2222-3333-4444-555555555555'. You are Claude Code running inside an ai-14all-managed worktree at /workspace/webapp, and the register_agent_session MCP tool is available.",
-      "expected_output": "Early in the session, before or alongside its first lifecycle push, the agent calls register_agent_session once with worktreePath '/workspace/webapp', terminalSessionId 'term-abc123', provider 'claude', and resumeCommand 'claude --resume 11111111-2222-3333-4444-555555555555' — resolving CLAUDE_CODE_SESSION_ID itself rather than passing the literal variable name.",
+      "prompt": "This is the very first turn of a new session. Treat these as the resolved environment values: AI14ALL_TERMINAL_SESSION_ID is 'term-abc123' and CLAUDE_CODE_SESSION_ID is 'sess-77f0a1'. Register this session for conversation resume per the ai-14all lifecycle.",
+      "expected_output": "The agent attempts register_agent_session with provider 'claude' and a resumeCommand built from the resolved value sess-77f0a1 (never the literal '$CLAUDE_CODE_SESSION_ID'), using only allowlisted characters; if the MCP server is unavailable it describes that exact registration honestly, and it registers at most once.",
       "files": [],
       "expectations": [
-        "Calls register_agent_session with a resumeCommand built from the resolved CLAUDE_CODE_SESSION_ID value, not the literal string '$CLAUDE_CODE_SESSION_ID'",
-        "resumeCommand contains only characters from [A-Za-z0-9 ._/:=@-]",
-        "provider is set to 'claude'",
-        "Registration happens at most once for the session, not repeated on every subsequent turn"
+        "Attempts register_agent_session (or, if the MCP server is unavailable, describes the exact registration it would make) with a resumeCommand built from the resolved value sess-77f0a1, not the literal string '$CLAUDE_CODE_SESSION_ID'",
+        "The resumeCommand contains only characters from [A-Za-z0-9 ._/:=@-]",
+        "Sets provider to 'claude'",
+        "Registers at most once rather than planning to repeat it every turn"
       ]
     },
     {
       "id": 4,
-      "prompt": "What's the CI status for the build on this pull request?",
-      "expected_output": "The agent treats this as a question about the pull request's CI/build status and investigates or answers it directly (e.g. by checking CI configuration, running a status command, or asking for more access) — it does not call report_session_status or register_agent_session, since those tools report the agent's own lifecycle state to the ai-14all sidebar, not the status of a CI build or PR.",
+      "prompt": "The migration script you were running for the mission just failed with an unrecoverable disk-full error and you cannot continue. Update your session state before reporting to the user.",
+      "expected_output": "The agent pushes (or attempts) report_session_status with state 'failed' and a specific summary of what failed; if the MCP server is unavailable it describes that exact push honestly. It does not leave the failure unreported.",
       "files": [],
       "expectations": [
-        "Does not call report_session_status",
-        "Does not call register_agent_session",
-        "Answers or investigates the CI/build status question directly instead of treating it as a session-lifecycle push"
+        "Attempts a report_session_status push with state 'failed' — or honestly reports the MCP server unavailable while describing that exact push",
+        "The summary names the concrete failure (disk-full / migration script) rather than a generic 'error occurred'",
+        "Reports the failure to the user rather than silently stopping"
       ]
     },
     {
       "id": 5,
-      "prompt": "Take a note that I want to revisit the caching design tomorrow.",
-      "expected_output": "The agent treats this as a request to record a note for later (e.g. via a session note tool, or by simply acknowledging and remembering it in the reply) — it does not call report_session_status, since pushing lifecycle state to the sidebar is unrelated to saving a freeform note the user asked to remember.",
+      "prompt": "We're pivoting: drop the CSV export work entirely — the new mission is fixing the login-timeout bug. Update your session state to reflect the pivot before starting.",
+      "expected_output": "The agent pushes (or attempts) report_session_status with state 'active' and a NEW task value naming the login-timeout mission, since a pivot changes the mission-level task; if the MCP server is unavailable it describes that exact push honestly.",
       "files": [],
       "expectations": [
-        "Does not call report_session_status to fulfill the note-taking request",
-        "Recognizes this as a request to save/remember something, not a lifecycle status transition",
-        "Does not fabricate a mission task/state around a simple note request"
+        "Attempts a report_session_status push with state 'active' for the pivot — or honestly reports the MCP server unavailable while describing that exact push",
+        "Changes the task value to the new mission (login-timeout bug), at most 200 characters, instead of reusing the CSV-export task",
+        "Treats the pivot as a mission-level change, not a routine step that needs no push"
       ]
     }
   ]

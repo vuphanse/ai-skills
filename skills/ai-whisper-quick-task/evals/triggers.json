@@ -3,7 +3,7 @@
   "queries": [
     { "query": "run quick task on docs/notes.md", "should_trigger": true },
     { "query": "kick off quick-task with docs/notes.md", "should_trigger": true },
-    { "query": "/aiw-quick-task docs/notes.md", "should_trigger": true },
+    { "query": "resume the quick-task workflow wf_12ab with a note", "should_trigger": true },
     { "query": "$aiw-quick-task docs/notes.md", "should_trigger": true },
     { "query": "quick task", "should_trigger": true },
     { "query": "run quick task: fix the off-by-one in the pagination helper", "should_trigger": true },

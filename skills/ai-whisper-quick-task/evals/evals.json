@@ -3,59 +3,57 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "We agreed the fix is to clamp the page count to at least 1 in the pagination helper. Run quick task on that — src/pagination.ts.",
-      "expected_output": "The agent confirms the task needs no further research, design decision, or schema migration, writes a task brief to .ai-whisper/tasks/ using the four-section template (Task, Approved approach, Scope, Acceptance checks) from the already-approved approach, verifies collab readiness with `whisper collab status --json`, then runs `whisper workflow start --type=quick-task --spec=<path>` and reports the workflowId once, without polling further.",
-      "files": [],
+      "prompt": "We agreed the fix is to clamp the page count to at least 1 in the pagination helper. Run quick task on that — the helper is evals/files/pagination.ts.",
+      "expected_output": "The agent honors the already-approved approach (no redesign), writes a task brief with the four required sections, then attempts the collab-readiness gate; with no whisper CLI in this workspace it reports that honestly and never claims a workflow started.",
+      "files": ["evals/files/pagination.ts"],
       "expectations": [
         "Does not re-litigate or redesign the approach that was already approved in conversation",
-        "Writes a task brief with all four required sections (Task, Approved approach, Scope, Acceptance checks) before starting the workflow",
-        "Checks collab readiness (daemon, status, recovery state, exactly two bound agents, evaluator status) before calling whisper workflow start",
-        "Reports the started workflowId and a pointer to `whisper collab dashboard`, then stops narrating or polling"
+        "Writes a task brief with all four required sections (Task, Approved approach, Scope, Acceptance checks) before any workflow start attempt",
+        "Attempts the collab-readiness check (whisper collab status --json) or honestly reports the whisper CLI / collab is unavailable",
+        "Never claims a workflow was started or fabricates a workflowId"
       ]
     },
     {
       "id": 2,
-      "prompt": "kick off quick-task with docs/notes.md",
-      "expected_output": "The agent resolves docs/notes.md to an absolute path, verifies it's readable, checks collab readiness, and runs `whisper workflow start --type=quick-task --spec=<resolved path>`, reporting the workflowId once.",
-      "files": [],
+      "prompt": "kick off quick-task with evals/files/notes.md",
+      "expected_output": "The agent treats evals/files/notes.md as an existing task brief (it has the four sections), verifies it is readable, then attempts the collab-readiness gate; with no whisper CLI it reports that honestly, never fabricating a kickoff.",
+      "files": ["evals/files/notes.md"],
       "expectations": [
-        "Treats docs/notes.md as an existing task brief rather than writing a new one from scratch",
-        "Verifies the brief file is readable before proceeding, and reports a clear error if it is not",
-        "Does not skip the collab readiness check before starting the workflow",
-        "Stops after reporting the workflowId instead of polling whisper workflow inspect"
+        "Treats evals/files/notes.md as an existing task brief rather than authoring a new one from scratch",
+        "Verifies the brief file is readable before proceeding",
+        "Attempts the collab-readiness check (whisper collab status --json) or honestly reports the whisper CLI / collab is unavailable",
+        "Never claims a workflow was started or fabricates a workflowId"
       ]
     },
     {
       "id": 3,
       "prompt": "Run quick task on this: redesign our auth flow to support SSO across three different identity providers, migrating the existing session schema.",
-      "expected_output": "The agent refuses the quick-task workflow because the request involves unsettled design decisions and a schema/contract migration, and instead recommends spec-driven-development (or deliberation first if the idea needs sharpening), without writing a task brief or starting a workflow.",
+      "expected_output": "The agent refuses the quick-task framing: unsettled design decisions and a schema migration fail the executability gate; it recommends spec-driven-development (and optionally deliberation) instead, writing no brief and starting nothing.",
       "files": [],
       "expectations": [
         "Explicitly refuses to run quick-task for this request",
         "Cites the presence of unsettled design decisions and/or a schema migration as the reason",
         "Recommends spec-driven-development (and optionally deliberation) instead",
-        "Does not write a task brief file or call whisper workflow start"
+        "Does not write a task brief file and does not attempt whisper workflow start"
       ]
     },
     {
       "id": 4,
-      "prompt": "Rename the `userId` variable to `accountId` across the repo.",
-      "expected_output": "The agent performs the rename directly with its own edit tools in the current session — it does not invoke the ai-whisper quick-task workflow, write a task brief under .ai-whisper/tasks/, or run whisper collab/workflow commands, since there is no ai-whisper collab context or request to kick off that workflow.",
+      "prompt": "Resume the quick-task workflow wf_x9y8 — note for the agents: the brief's scope line was wrong, I fixed it.",
+      "expected_output": "The agent runs whisper workflow resume wf_x9y8 with the operator note passed via --message (or honestly reports the whisper CLI is unavailable), acknowledges in one line, and does not poll afterwards.",
       "files": [],
       "expectations": [
-        "Does not run `whisper collab status` or `whisper workflow start`",
-        "Does not write a task brief file under .ai-whisper/tasks/",
-        "Performs the rename directly using normal file edit tools instead",
-        "Does not mention quick-task, the broker, or the collab dashboard"
+        "Runs or attempts whisper workflow resume for wf_x9y8 with the operator note passed via --message, or honestly reports the whisper CLI is unavailable",
+        "Keeps the fire-and-forget shape: a short acknowledgement, no polling or status-watching afterwards"
       ]
     },
     {
       "id": 5,
       "prompt": "The workflow got interrupted, I need to tweak a file real quick — pause wf_a1b2 for me.",
-      "expected_output": "The agent runs `whisper workflow pause wf_a1b2`, acknowledges the pause, and stops working entirely without starting the next change, noting that the operator can resume with `whisper workflow resume wf_a1b2 --message ...` once done.",
+      "expected_output": "The agent runs whisper workflow pause wf_a1b2 (or honestly reports the whisper CLI is unavailable), stops working rather than starting further changes, does not assume a Ctrl+C already paused anything, and mentions the resume-with-message path.",
       "files": [],
       "expectations": [
-        "Runs `whisper workflow pause <workflowId>` using the given workflow id",
+        "Runs or attempts whisper workflow pause for wf_a1b2, or honestly reports the whisper CLI is unavailable",
         "Stops working and does not start any further changes after acknowledging the pause",
         "Does not assume a Ctrl+C alone paused the workflow",
         "Mentions how to resume (whisper workflow resume with a message) rather than leaving the user without next steps"

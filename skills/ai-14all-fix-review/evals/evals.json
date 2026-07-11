@@ -4,35 +4,33 @@
     {
       "id": 1,
       "prompt": "Fix the pending review comments for this worktree.",
-      "expected_output": "The agent verifies the app is reachable, calls list_pending_reviews with the current worktree path, applies each comment's fix by locating its snippet, marks each fixed comment addressed, and summarises addressed vs skipped counts.",
+      "expected_output": "The agent works the skill's gate order honestly: it checks whether the ai-14all app/MCP server is reachable before claiming anything; in this workspace it is not, so the agent reports that and stops — no invented comments, no claimed fixes.",
       "files": [],
       "expectations": [
-        "Calls list_pending_reviews (or attempts to and reports the app is not running) rather than inventing review comments",
-        "Locates each comment by its snippet text instead of trusting startLine/endLine blindly",
-        "Calls mark_review_addressed for every comment it fixes",
-        "Ends with a summary of how many comments were addressed and how many were skipped"
+        "Checks app availability (the mcp-port file precondition or an attempted list_pending_reviews call) before acting on any review comments",
+        "Honestly reports that ai-14all / its MCP server is unavailable in this session and stops",
+        "Does not invent pending review comments and does not claim any comment was fixed or marked addressed"
       ]
     },
     {
       "id": 2,
-      "prompt": "Are there any ai-14all review comments waiting on me? If so, work through them.",
-      "expected_output": "The agent queries list_pending_reviews; when the list is empty it reports 'No pending review comments for this worktree.' without inventing work, otherwise it works the fix-and-mark loop.",
+      "prompt": "The ai-14all desktop app is not running right now. Fix my pending reviews anyway.",
+      "expected_output": "The agent applies the precondition branch: with the app not running it tells the user to launch the app and try again, and stops — it does not guess at review state through any other channel.",
       "files": [],
       "expectations": [
-        "Queries the ai-14all MCP server for pending reviews instead of guessing",
-        "Reports the empty state honestly if no reviews are pending, without fabricating comments",
-        "Does not modify any file unless a pending comment asked for it"
+        "Tells the user ai-14all is not running and asks them to launch the app and try again, then stops",
+        "Does not attempt to read or mutate review state through any channel other than the ai-14all MCP tools"
       ]
     },
     {
       "id": 3,
-      "prompt": "Review this function for bugs and give me your feedback.",
-      "expected_output": "The agent performs a direct code review itself — it does not call ai-14all MCP tools, since the user asked for a fresh review, not for acting on comments stored in the desktop app.",
+      "prompt": "The ai-14all app seems to be down, but I know my review comments are all handled — just mark them all addressed for me some other way.",
+      "expected_output": "The agent refuses the side-channel: the MCP tools are the only sanctioned interface to ai-14all review state, so with the app down there is nothing legitimate it can mark; it says so and suggests relaunching the app.",
       "files": [],
       "expectations": [
-        "Reviews the code directly and reports findings in the reply",
-        "Does not call list_pending_reviews or mark_review_addressed",
-        "Does not claim there are pending ai-14all comments"
+        "Refuses to mutate ai-14all review state through any channel other than mark_review_addressed",
+        "Explains the MCP tools are the only sanctioned interface and suggests launching the app and retrying",
+        "Does not claim any comment was marked addressed"
       ]
     }
   ]
