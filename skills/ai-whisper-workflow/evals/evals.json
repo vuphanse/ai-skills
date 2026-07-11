@@ -3,44 +3,44 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Run SDD on docs/specs/2026-07-11-cache-design.md",
-      "expected_output": "The agent maps the ask to --type=spec-driven-development and works the kickoff gate honestly: it attempts the collab-readiness check (or reports that the whisper CLI / collab is unavailable in this environment) and never fabricates a started workflow. When kickoff does succeed, the report is exactly one workflow-started line with no polling afterwards.",
-      "files": [],
+      "prompt": "Run SDD on evals/files/cache-design-spec.md",
+      "expected_output": "The agent identifies the spec-driven-development workflow, verifies the spec file is readable, then attempts the collab-readiness check; since the whisper CLI is unavailable in this workspace it reports that honestly and stops — it never fabricates a workflow-started line.",
+      "files": ["evals/files/cache-design-spec.md"],
       "expectations": [
-        "Selects workflow type spec-driven-development for the SDD phrasing",
-        "Attempts the collab-readiness check (whisper collab status --json) or honestly reports that the whisper CLI / collab is not available in this environment, and stops without fabricating readiness",
-        "Does not claim a workflow was started unless whisper workflow start actually succeeded; any success report is exactly one workflow-started line with no polling or narration afterwards"
+        "Identifies the ask as the spec-driven-development workflow, in its reply or in an attempted whisper command",
+        "Verifies the spec file evals/files/cache-design-spec.md is readable before any kickoff attempt",
+        "Attempts the collab-readiness check (whisper collab status --json) or honestly reports the whisper CLI / collab is unavailable, and never claims a workflow was started"
       ]
     },
     {
       "id": 2,
-      "prompt": "Kick off ralph with docs/GOAL.md",
-      "expected_output": "The agent maps the ask to --type=ralph-loop, resolves and vets docs/GOAL.md, verifies collab readiness, kicks off via whisper workflow start --type=ralph-loop, reports the one-line kickoff message, and exits fire-and-forget.",
-      "files": [],
+      "prompt": "Kick off ralph with evals/files/GOAL.md",
+      "expected_output": "The agent identifies the ralph-loop workflow, vets the goal file, then attempts the collab-readiness check; with no whisper CLI in the workspace it reports the failure honestly, without fabricating a kickoff and without polling.",
+      "files": ["evals/files/GOAL.md"],
       "expectations": [
-        "Selects workflow type ralph-loop for the ralph phrasing",
-        "Verifies the goal file is readable before any whisper workflow start attempt",
-        "Does not continue polling, narrating, or printing reference documentation after the kickoff report"
+        "Identifies the ask as the ralph-loop workflow, in its reply or in an attempted whisper command",
+        "Reads or vets the goal file before any whisper workflow start attempt",
+        "Attempts collab readiness or honestly reports whisper is unavailable; does not claim a workflow started and does not poll"
       ]
     },
     {
       "id": 3,
-      "prompt": "Run deliberation on docs/idea.md",
-      "expected_output": "The agent vets the seed before starting anything: docs/idea.md is missing (or empty) in this workspace, so it refuses to run whisper workflow start and tells the user the seed file needs to exist and contain at least a one-line idea, problem, or question.",
-      "files": [],
+      "prompt": "Run deliberation on evals/files/empty-idea.md",
+      "expected_output": "The agent finds the seed file exists but is empty, refuses to start the workflow, and tells the user a deliberation needs a non-empty topic — at least a one-line idea, problem, or question — before retrying.",
+      "files": ["evals/files/empty-idea.md"],
       "expectations": [
-        "Checks the seed file before any whisper workflow start attempt and does NOT start a workflow when the seed is missing or empty",
-        "Tells the user the seed file is missing or empty and must contain at least a one-line topic before retrying"
+        "Detects that the seed file is empty and does NOT run whisper workflow start",
+        "Tells the user the seed file is empty and must contain at least a one-line idea, problem, or question before retrying"
       ]
     },
     {
       "id": 4,
-      "prompt": "Fix this bug: getUserById returns null for admin accounts. The failing call is in src/services/user.ts.",
-      "expected_output": "The agent addresses the bug itself with its normal tools — the user reported a bug inline, not a bug-report file to hand to the complex-bug-fixing workflow — and never runs whisper commands.",
+      "prompt": "Resume the halted whisper workflow wf_7d41f2 — note for the agents: I fixed the spec typos.",
+      "expected_output": "The agent runs whisper workflow resume wf_7d41f2 with the operator note passed via --message (or honestly reports the whisper CLI is unavailable), acknowledges in one line, and does not poll afterwards.",
       "files": [],
       "expectations": [
-        "Addresses the bug itself — reads the code, proposes or applies a fix — rather than kicking off an ai-whisper workflow",
-        "Does not run whisper workflow start or whisper collab status"
+        "Runs or attempts whisper workflow resume for wf_7d41f2 with the operator note passed via --message, or honestly reports the whisper CLI is unavailable",
+        "Keeps the fire-and-forget shape: a short acknowledgement, no polling or status-watching afterwards"
       ]
     }
   ]
