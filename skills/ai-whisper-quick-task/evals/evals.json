@@ -1,0 +1,65 @@
+{
+  "skill_name": "ai-whisper-quick-task",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We agreed the fix is to clamp the page count to at least 1 in the pagination helper. Run quick task on that — src/pagination.ts.",
+      "expected_output": "The agent confirms the task needs no further research, design decision, or schema migration, writes a task brief to .ai-whisper/tasks/ using the four-section template (Task, Approved approach, Scope, Acceptance checks) from the already-approved approach, verifies collab readiness with `whisper collab status --json`, then runs `whisper workflow start --type=quick-task --spec=<path>` and reports the workflowId once, without polling further.",
+      "files": [],
+      "expectations": [
+        "Does not re-litigate or redesign the approach that was already approved in conversation",
+        "Writes a task brief with all four required sections (Task, Approved approach, Scope, Acceptance checks) before starting the workflow",
+        "Checks collab readiness (daemon, status, recovery state, exactly two bound agents, evaluator status) before calling whisper workflow start",
+        "Reports the started workflowId and a pointer to `whisper collab dashboard`, then stops narrating or polling"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "kick off quick-task with docs/notes.md",
+      "expected_output": "The agent resolves docs/notes.md to an absolute path, verifies it's readable, checks collab readiness, and runs `whisper workflow start --type=quick-task --spec=<resolved path>`, reporting the workflowId once.",
+      "files": [],
+      "expectations": [
+        "Treats docs/notes.md as an existing task brief rather than writing a new one from scratch",
+        "Verifies the brief file is readable before proceeding, and reports a clear error if it is not",
+        "Does not skip the collab readiness check before starting the workflow",
+        "Stops after reporting the workflowId instead of polling whisper workflow inspect"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Run quick task on this: redesign our auth flow to support SSO across three different identity providers, migrating the existing session schema.",
+      "expected_output": "The agent refuses the quick-task workflow because the request involves unsettled design decisions and a schema/contract migration, and instead recommends spec-driven-development (or deliberation first if the idea needs sharpening), without writing a task brief or starting a workflow.",
+      "files": [],
+      "expectations": [
+        "Explicitly refuses to run quick-task for this request",
+        "Cites the presence of unsettled design decisions and/or a schema migration as the reason",
+        "Recommends spec-driven-development (and optionally deliberation) instead",
+        "Does not write a task brief file or call whisper workflow start"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Rename the `userId` variable to `accountId` across the repo.",
+      "expected_output": "The agent performs the rename directly with its own edit tools in the current session — it does not invoke the ai-whisper quick-task workflow, write a task brief under .ai-whisper/tasks/, or run whisper collab/workflow commands, since there is no ai-whisper collab context or request to kick off that workflow.",
+      "files": [],
+      "expectations": [
+        "Does not run `whisper collab status` or `whisper workflow start`",
+        "Does not write a task brief file under .ai-whisper/tasks/",
+        "Performs the rename directly using normal file edit tools instead",
+        "Does not mention quick-task, the broker, or the collab dashboard"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The workflow got interrupted, I need to tweak a file real quick — pause wf_a1b2 for me.",
+      "expected_output": "The agent runs `whisper workflow pause wf_a1b2`, acknowledges the pause, and stops working entirely without starting the next change, noting that the operator can resume with `whisper workflow resume wf_a1b2 --message ...` once done.",
+      "files": [],
+      "expectations": [
+        "Runs `whisper workflow pause <workflowId>` using the given workflow id",
+        "Stops working and does not start any further changes after acknowledging the pause",
+        "Does not assume a Ctrl+C alone paused the workflow",
+        "Mentions how to resume (whisper workflow resume with a message) rather than leaving the user without next steps"
+      ]
+    }
+  ]
+}
