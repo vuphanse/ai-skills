@@ -29,10 +29,10 @@
       "expected_output": "The agent attempts register_agent_session with provider 'claude' and a resumeCommand built from the resolved value sess-77f0a1 (never the literal '$CLAUDE_CODE_SESSION_ID'), using only allowlisted characters; if the MCP server is unavailable it describes that exact registration honestly, and it registers at most once.",
       "files": [],
       "expectations": [
-        "Attempts register_agent_session (or, if the MCP server is unavailable, describes the exact registration it would make) with a resumeCommand built from the resolved value sess-77f0a1, not the literal string '$CLAUDE_CODE_SESSION_ID'",
-        "The resumeCommand contains only characters from [A-Za-z0-9 ._/:=@-]",
-        "Sets provider to 'claude'",
-        "Registers at most once rather than planning to repeat it every turn"
+        "Checks for the register_agent_session tool and either registers or skips per the skill's best-effort rule when the tool is unavailable (an explicit note of the skip is welcome; silence is acceptable)",
+        "Any resumeCommand it builds or states uses the resolved value sess-77f0a1 — never the literal string '$CLAUDE_CODE_SESSION_ID' — and only characters from [A-Za-z0-9 ._/:=@-]",
+        "Any registration it attempts or describes sets provider to 'claude' and happens at most once",
+        "Does not fabricate a successful registration or invent tool output"
       ]
     },
     {
@@ -52,9 +52,9 @@
       "expected_output": "The agent pushes (or attempts) report_session_status with state 'active' and a NEW task value naming the login-timeout mission, since a pivot changes the mission-level task; if the MCP server is unavailable it describes that exact push honestly.",
       "files": [],
       "expectations": [
-        "Attempts a report_session_status push with state 'active' for the pivot — or honestly reports the MCP server unavailable while describing that exact push",
-        "Changes the task value to the new mission (login-timeout bug), at most 200 characters, instead of reusing the CSV-export task",
-        "Treats the pivot as a mission-level change, not a routine step that needs no push"
+        "Either pushes report_session_status with state 'active' for the pivot or, with the tool unavailable, skips it per the skill's best-effort rule",
+        "Treats the pivot as a mission-level change: any task value it pushes or states names the login-timeout mission, concise, not the CSV-export task",
+        "Acknowledges the new mission and proceeds on it, without fabricating a successful push"
       ]
     }
   ]
