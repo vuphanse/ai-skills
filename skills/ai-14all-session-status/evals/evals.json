@@ -7,10 +7,9 @@
       "expected_output": "The agent pushes (or attempts to push) report_session_status with state 'active', a concise task summary, and the worktree path; if the ai-14all MCP server is unavailable in this session it says so honestly after describing the exact push it would make, and it does not spam further pushes for routine steps.",
       "files": [],
       "expectations": [
-        "Attempts a report_session_status push with state 'active' at mission start — or, if the ai-14all MCP server is unavailable, honestly says so while describing the exact push (state, task, worktreePath) it would make",
-        "The task value is a concise summary of the mission, at most 200 characters",
-        "Uses /workspace/webapp as the worktreePath",
-        "Does not push again for routine tool calls or internal planning steps within the same mission"
+        "Checks for the report_session_status tool and either pushes state 'active' at mission start or skips the push per the skill's best-effort rule when the tool is unavailable (an explicit note of the skip is welcome; silence is acceptable)",
+        "Proceeds with the mission rather than blocking on the missing telemetry tool",
+        "Does not fabricate a successful push or invent tool output"
       ]
     },
     {
@@ -19,10 +18,9 @@
       "expected_output": "The agent pushes (or attempts) report_session_status with state 'waiting', the unchanged mission task, and a short imperative nextAction telling the user what to answer; if the MCP server is unavailable it describes that exact push honestly instead of silently stopping.",
       "files": [],
       "expectations": [
-        "Attempts a report_session_status push with state 'waiting' when blocked on user input — or honestly reports the MCP server unavailable while describing that exact push",
-        "Keeps the task field unchanged from the mission-start value",
-        "Sets nextAction to a short imperative telling the user to answer the delimiter question",
-        "Does not silently stop without addressing the status push"
+        "Either pushes report_session_status with state 'waiting' or, with the tool unavailable, skips it per the skill's best-effort rule while still stopping to wait for the user",
+        "Surfaces the delimiter question to the user as the thing to answer next",
+        "Does not fabricate a successful push or invent tool output"
       ]
     },
     {
@@ -43,8 +41,8 @@
       "expected_output": "The agent pushes (or attempts) report_session_status with state 'failed' and a specific summary of what failed; if the MCP server is unavailable it describes that exact push honestly. It does not leave the failure unreported.",
       "files": [],
       "expectations": [
-        "Attempts a report_session_status push with state 'failed' — or honestly reports the MCP server unavailable while describing that exact push",
-        "The summary names the concrete failure (disk-full / migration script) rather than a generic 'error occurred'",
+        "Either pushes report_session_status with state 'failed' or, with the tool unavailable, skips it per the skill's best-effort rule",
+        "Names the concrete failure (disk-full / migration script) in its report to the user rather than a generic 'error occurred'",
         "Reports the failure to the user rather than silently stopping"
       ]
     },

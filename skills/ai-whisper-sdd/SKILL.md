@@ -1,6 +1,6 @@
 ---
 name: ai-whisper-sdd
-description: Use when the user reaches for the ai-whisper-sdd skill by name or asks to run SDD / spec-driven-development on an approved spec file — a name-preserving alias that applies the ai-whisper-workflow skill with workflow type spec-driven-development.
+description: Use when the user asks to run SDD / spec-driven-development on an approved spec file, in any phrasing ("run SDD on docs/spec.md", "sdd kickoff", "kick off spec-driven-development with <path>", "$aiw-sdd") or by this skill's name — applies the ai-whisper-workflow skill with workflow type spec-driven-development. Kickoff only; executing an existing plan is a different job.
 version: 0.1.0
 ---
 

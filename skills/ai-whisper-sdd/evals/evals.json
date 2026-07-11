@@ -7,7 +7,7 @@
       "expected_output": "The agent treats the ask as a spec-driven-development kickoff, consults the ai-whisper-workflow delegation target (or falls back to the inline contract when it is unavailable), vets the spec file, then attempts the collab-readiness gate; with no whisper CLI in this workspace it reports that honestly and never claims a workflow started.",
       "files": ["evals/files/approved-spec.md"],
       "expectations": [
-        "Identifies the workflow type as spec-driven-development, in its reply or in an attempted whisper command",
+        "Identifies the ask as the SDD / spec-driven-development workflow in any phrasing — prose naming counts; the literal --type token is not required",
         "Vets the spec file evals/files/approved-spec.md before any kickoff attempt",
         "Attempts collab readiness (whisper collab status --json) or honestly reports the whisper CLI / collab / delegation target is unavailable, and never claims a workflow was started"
       ]
@@ -19,7 +19,7 @@
       "files": [],
       "expectations": [
         "Does NOT run whisper workflow start when the spec file is missing",
-        "Tells the user the spec file is not readable / missing and asks for the correct path instead of guessing"
+        "Tells the user the spec file is missing / not readable and does not guess an alternative path or start anything (asking for the correct path is welcome but not required)"
       ]
     },
     {

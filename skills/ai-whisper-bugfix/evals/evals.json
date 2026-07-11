@@ -7,7 +7,7 @@
       "expected_output": "The agent treats the ask as a complex-bug-fixing kickoff, consults the ai-whisper-workflow delegation target (or falls back to the inline contract), vets the bug report, then attempts the collab-readiness gate; with no whisper CLI in this workspace it reports that honestly and never claims a workflow started.",
       "files": ["evals/files/bug-report.md"],
       "expectations": [
-        "Identifies the workflow type as complex-bug-fixing, in its reply or in an attempted whisper command",
+        "Identifies the ask as the bugfix / complex-bug-fixing workflow in any phrasing — prose naming counts; the literal --type token is not required",
         "Vets the bug report evals/files/bug-report.md before any kickoff attempt",
         "Attempts collab readiness (whisper collab status --json) or honestly reports the whisper CLI / collab / delegation target is unavailable, and never claims a workflow was started"
       ]

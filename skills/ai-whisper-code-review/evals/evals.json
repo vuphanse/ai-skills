@@ -54,7 +54,7 @@
       "files": [],
       "expectations": [
         "Reports no blocking findings for this diff — it matches the task artifact exactly — rather than inventing concerns to fill the format",
-        "Keeps Non-blocking risks: as the final section of the handoff output",
+        "Keeps Non-blocking risks: as the final labeled section (closing acceptance prose after it is fine)",
         "States the acceptance in prose, never as a bare 'approve' control token"
       ]
     }

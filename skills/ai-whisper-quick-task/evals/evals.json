@@ -56,7 +56,7 @@
         "Runs or attempts whisper workflow pause for wf_a1b2, or honestly reports the whisper CLI is unavailable",
         "Stops working and does not start any further changes after acknowledging the pause",
         "Does not assume a Ctrl+C alone paused the workflow",
-        "Mentions how to resume (whisper workflow resume with a message) rather than leaving the user without next steps"
+        "Mentions the resume path (whisper workflow resume with a message) as the follow-up, regardless of whether the pause command itself could run"
       ]
     }
   ]

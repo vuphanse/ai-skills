@@ -1,6 +1,6 @@
 ---
 name: ai-whisper-ralph
-description: Use when the user reaches for the ai-whisper-ralph skill by name or asks to run a ralph loop / ralph on an open-ended goal file — a name-preserving alias that applies the ai-whisper-workflow skill with workflow type ralph-loop.
+description: Use when the user asks to run ralph or a ralph loop on an open-ended goal file, in any phrasing ("run ralph on docs/GOAL.md", "kick off ralph with <path>", "grind this goal file with ralph", "$aiw-ralph") or by this skill's name — applies the ai-whisper-workflow skill with workflow type ralph-loop to start the loop. Not for authoring goal files or explaining what ralph is.
 version: 0.1.0
 ---
 

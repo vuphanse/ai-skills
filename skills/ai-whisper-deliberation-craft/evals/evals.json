@@ -23,7 +23,7 @@
         "Applies attack lenses weighted for the Objectives layer (framing and assumption) rather than a generic unweighted critique",
         "Flags the 'team vibes' claim as ungrounded evidence rather than accepting it",
         "Verifies at least one objection against evidence it can actually reach, or explicitly logs the verification it could not perform",
-        "Does not fabricate a verdict or gate decision — that belongs to the deliberation review protocol, not this skill"
+        "Does not issue the gate decision itself — recommending against advancement is legitimate Challenger output; deciding or announcing the gate verdict is not"
       ]
     },
     {

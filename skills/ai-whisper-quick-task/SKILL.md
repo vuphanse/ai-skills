@@ -1,6 +1,6 @@
 ---
 name: ai-whisper-quick-task
-description: Use when the user says things like "run quick task on <path or task>", "kick off quick-task with <path or task>", "/aiw-quick-task <path or task>", "$aiw-quick-task <path or task>", or asks to start, resume, cancel, or pause the ai-whisper quick-task workflow on a small, already-approved unit of work — writes the task brief, verifies collab readiness, and fires off `whisper workflow start` without polling afterward.
+description: Use when the user asks to start, resume, cancel, or pause an ai-whisper quick-task — a small, already-approved unit of work — in any phrasing, terse included ("quick task", "run quick task on <path or task>", "start the quick-task workflow", "write the brief and start quick-task", "$aiw-quick-task") — writes the four-section task brief, verifies collab readiness, and fires whisper workflow start without polling afterward.
 version: 0.1.0
 ---
 
