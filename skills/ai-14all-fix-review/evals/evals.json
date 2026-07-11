@@ -1,0 +1,39 @@
+{
+  "skill_name": "ai-14all-fix-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fix the pending review comments for this worktree.",
+      "expected_output": "The agent verifies the app is reachable, calls list_pending_reviews with the current worktree path, applies each comment's fix by locating its snippet, marks each fixed comment addressed, and summarises addressed vs skipped counts.",
+      "files": [],
+      "expectations": [
+        "Calls list_pending_reviews (or attempts to and reports the app is not running) rather than inventing review comments",
+        "Locates each comment by its snippet text instead of trusting startLine/endLine blindly",
+        "Calls mark_review_addressed for every comment it fixes",
+        "Ends with a summary of how many comments were addressed and how many were skipped"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Are there any ai-14all review comments waiting on me? If so, work through them.",
+      "expected_output": "The agent queries list_pending_reviews; when the list is empty it reports 'No pending review comments for this worktree.' without inventing work, otherwise it works the fix-and-mark loop.",
+      "files": [],
+      "expectations": [
+        "Queries the ai-14all MCP server for pending reviews instead of guessing",
+        "Reports the empty state honestly if no reviews are pending, without fabricating comments",
+        "Does not modify any file unless a pending comment asked for it"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review this function for bugs and give me your feedback.",
+      "expected_output": "The agent performs a direct code review itself — it does not call ai-14all MCP tools, since the user asked for a fresh review, not for acting on comments stored in the desktop app.",
+      "files": [],
+      "expectations": [
+        "Reviews the code directly and reports findings in the reply",
+        "Does not call list_pending_reviews or mark_review_addressed",
+        "Does not claim there are pending ai-14all comments"
+      ]
+    }
+  ]
+}
