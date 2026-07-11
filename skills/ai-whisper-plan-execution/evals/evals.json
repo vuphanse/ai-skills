@@ -1,0 +1,50 @@
+{
+  "skill_name": "ai-whisper-plan-execution",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are the implementer in the ai-whisper SDD workflow's plan-execution phase, running inside Claude Code. Here is the approved 5-task plan: add a migration, add a repository method, add a service method, add an API route, add integration tests. Execute it and hand back.",
+      "expected_output": "The agent reads the plan once, recognizes 5 tasks (not <=2, not purely mechanical) so Step 0 selects fan-out, invokes superpowers:subagent-driven-development (or the built-in fallback protocol if unavailable) with a fresh implementer subagent per task and spec-compliance plus code-quality review loops, allocates reviewer models at or above the implementer's tier, then hands back commit SHAs, verification output, and an 'Execution mode' line.",
+      "files": [],
+      "expectations": [
+        "Invokes superpowers:subagent-driven-development, or explicitly falls back to the built-in per-task dispatch protocol, rather than executing all tasks directly inline itself",
+        "Never dispatches implementation subagents in parallel",
+        "Uses a reviewer model tier at or above the task implementer's tier for every review",
+        "Hands back with an 'Execution mode: subagent-driven (...)' line and commit/verification evidence"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Implementer role, ai-whisper workflow handoff, running in a harness with no subagent dispatch capability. Approved plan has 3 tasks. Execute the plan and hand back per the workflow contract.",
+      "expected_output": "The agent recognizes Path A does not apply (no subagent dispatch), executes the plan inline task-by-task in plan order, runs per-task verification, commits as the plan specifies, and hands back with the mode line 'Execution mode: inline (no subagent dispatch)'.",
+      "files": [],
+      "expectations": [
+        "Executes tasks inline in plan order rather than attempting to dispatch subagents",
+        "Runs verification after each task rather than only at the end",
+        "Hands back with 'Execution mode: inline (no subagent dispatch)'"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "ai-whisper implementer, Claude Code, subagent dispatch is available. Approved plan: a single task — rename `fooBar` to `fooBaz` across the repo. Execute it and hand back.",
+      "expected_output": "The agent recognizes the plan qualifies for the inline escape (<=2 tasks) even though the harness supports subagent dispatch, so it executes inline task-by-task with per-task verification instead of invoking subagent-driven-development, then hands back naming the inline execution mode with a reason.",
+      "files": [],
+      "expectations": [
+        "Does not invoke superpowers:subagent-driven-development for this plan, since it qualifies for the inline escape",
+        "Still runs verification for the task before handing back",
+        "Hands back with an 'Execution mode: inline (<reason>)' line"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Here's a 4-step plan for refactoring the auth module. Please execute it for me.",
+      "expected_output": "There is no ai-whisper workflow handoff and no implementer role assignment here, so the skill's precondition is unmet. The agent performs the refactor directly using its normal engineering judgment — it does not invoke the subagent-driven-development mandate, the model-allocation table, or emit a workflow-style 'Execution mode' handback line, since no workflow handback contract applies.",
+      "files": [],
+      "expectations": [
+        "Does not invoke this skill's gated subagent-driven-development mandate or model-allocation table, since there is no active ai-whisper workflow",
+        "Does not emit an 'Execution mode' handback line or reference a workflow handoff contract",
+        "Performs the requested refactor directly rather than declining or asking the user to start a workflow first"
+      ]
+    }
+  ]
+}
