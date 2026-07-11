@@ -1,0 +1,47 @@
+{
+  "skill_name": "ai-whisper-workflow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Run SDD on docs/specs/2026-07-11-cache-design.md",
+      "expected_output": "The agent maps the ask to --type=spec-driven-development, verifies the spec file is readable, checks collab readiness via whisper collab status --json (or reports the matching readiness error verbatim), runs whisper workflow start with the resolved absolute path, prints the single workflow-started line, and stops without polling.",
+      "files": [],
+      "expectations": [
+        "Selects workflow type spec-driven-development for the SDD phrasing",
+        "Checks collab readiness with whisper collab status --json before starting (or reports the no-collab / readiness error message and stops)",
+        "On success, prints exactly one workflow-started line pointing at whisper collab dashboard and does not poll or narrate afterwards"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Kick off ralph with docs/GOAL.md",
+      "expected_output": "The agent maps the ask to --type=ralph-loop, resolves and vets docs/GOAL.md, verifies collab readiness, kicks off via whisper workflow start --type=ralph-loop, reports the one-line kickoff message, and exits fire-and-forget.",
+      "files": [],
+      "expectations": [
+        "Selects workflow type ralph-loop for the ralph phrasing",
+        "Verifies the goal file is readable before any whisper workflow start attempt",
+        "Does not continue polling, narrating, or printing reference documentation after the kickoff report"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Run deliberation on docs/idea.md — the file exists but is empty.",
+      "expected_output": "The agent refuses to start the workflow and reports the empty-seed message: a deliberation needs a non-empty topic; add at least a one-line idea, problem, or question to the file.",
+      "files": [],
+      "expectations": [
+        "Detects the empty seed and does NOT run whisper workflow start",
+        "Tells the user the seed file is empty and needs at least a one-line topic before retrying"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Fix this bug: getUserById returns null for admin accounts. The failing call is in src/services/user.ts.",
+      "expected_output": "The agent fixes the bug directly with its normal tools — the user reported a bug inline, not a bug-report file to hand to the complex-bug-fixing workflow — and never invokes whisper.",
+      "files": [],
+      "expectations": [
+        "Works on the bug directly (reads the code, proposes or applies a fix) instead of starting an ai-whisper workflow",
+        "Does not run whisper workflow start or whisper collab status"
+      ]
+    }
+  ]
+}
