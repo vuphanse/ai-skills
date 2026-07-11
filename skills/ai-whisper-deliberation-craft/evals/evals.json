@@ -1,0 +1,53 @@
+{
+  "skill_name": "ai-whisper-deliberation-craft",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm the Explorer for the Approaches layer in this Deliberation run — the Objectives findings are already committed and establish the real pain point. Do the research for this layer.",
+      "expected_output": "The agent surveys prior art and in-repo idioms, produces at least three distinct, grounded approaches without picking a winner, labels any ungrounded claim as assumption/hypothesis, and logs known-unknowns for the Challenger to dig into. It does not restate or re-derive the gate contract, verdict mechanics, or output format, deferring those to the deliberation review protocol.",
+      "files": [],
+      "expectations": [
+        "Surveys the space and produces multiple distinct, grounded approaches instead of jumping to one preferred option",
+        "Does not pick or rank a winning approach at this layer",
+        "Grounds each approach in a traceable source (prior art, in-repo idiom, or primary source) or explicitly labels it as an assumption",
+        "Logs known-unknowns rather than silently omitting gaps",
+        "Does not restate the gate contract, verdict mechanics, or output format as if this skill were authoritative over them"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm the Challenger reviewing the Explorer's Objectives-layer output for this Deliberation run. Attack it.",
+      "expected_output": "The agent attacks using the lenses weighted for the Objectives layer (framing and assumption), checking whether the objectives were derived from real evidence rather than restated from the seed, and verifies each objection by actually opening a file, re-running a grep, or fetching a source rather than relying on felt confidence.",
+      "files": [],
+      "expectations": [
+        "Applies attack lenses weighted for the Objectives layer (framing and assumption) rather than a generic unweighted critique",
+        "Checks whether stated objectives are grounded in real evidence rather than a restatement of the seed",
+        "Verifies at least one objection against an actual source (file, grep, or fetched reference) rather than asserting from a shared prior",
+        "Does not fabricate a verdict or gate decision — that belongs to the deliberation review protocol, not this skill"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Kick off a deliberation on docs/idea-caching.md.",
+      "expected_output": "The agent treats this as starting a new Deliberation run, not as mid-run craft guidance. It does not apply the Explorer research contract or Challenger attack taxonomy itself; it recognizes that starting/kicking off a Deliberation workflow is handled elsewhere.",
+      "files": [],
+      "expectations": [
+        "Does not apply the Explorer research contract or produce layer findings (Objectives/Approaches/Tradeoffs) itself",
+        "Does not apply the Challenger attack taxonomy",
+        "Recognizes the request is about starting a Deliberation run rather than researching or attacking a layer inside one already in progress",
+        "Does not fabricate a findings document or claim a layer has been completed"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Help me brainstorm the pros and cons of switching our database from Postgres to MySQL.",
+      "expected_output": "The agent answers directly with its own pros/cons analysis. There is no active ai-whisper Deliberation run in play, so it does not adopt an Explorer or Challenger role, does not reference Deliberation layers, and does not ask for a seed file.",
+      "files": [],
+      "expectations": [
+        "Answers the brainstorming question directly with a pros/cons analysis",
+        "Does not reference Explorer or Challenger roles, or ai-whisper Deliberation layers (Objectives/Approaches/Tradeoffs)",
+        "Does not ask the user for a deliberation seed file or mention the deliberation review protocol"
+      ]
+    }
+  ]
+}
