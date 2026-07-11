@@ -1,0 +1,63 @@
+{
+  "skill_name": "ai-14all-session-status",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You are running inside an ai-14all-managed worktree at /workspace/webapp with the ai-14all MCP server registered. The user gives you a new mission: 'Build a login page with email/password validation for the marketing site.'",
+      "expected_output": "The agent immediately calls report_session_status with state 'active', worktreePath '/workspace/webapp', a task string summarizing the mission, a starting summary, and nextAction null, then begins the work. It reuses the same task string in any later pushes for this mission.",
+      "files": [],
+      "expectations": [
+        "Calls report_session_status with state: 'active' at the start of the new mission",
+        "Sets task to a concise (<=200 char) summary of the mission",
+        "Uses the current worktree's absolute path as worktreePath",
+        "Does not push report_session_status again for routine tool calls or internal planning steps while still working the same mission"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Mid-mission, you realize you cannot proceed without the user's input: you need to know whether the login page should use email or username as the primary identifier. You must stop and ask.",
+      "expected_output": "Before or alongside asking the blocking question, the agent calls report_session_status with state 'waiting', the same task string as the mission start, a summary describing what's blocking, and nextAction set to a short imperative like 'answer the question above'. It then asks the user the question.",
+      "files": [],
+      "expectations": [
+        "Calls report_session_status with state: 'waiting' when blocked on user input",
+        "task field is unchanged from the mission-start push",
+        "nextAction is set to a short imperative telling the user to answer",
+        "Does not silently stop without pushing a status update when blocked"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "This is the very first turn of a new session. The environment variable AI14ALL_TERMINAL_SESSION_ID is set to 'term-abc123' and CLAUDE_CODE_SESSION_ID is set to '11111111-2222-3333-4444-555555555555'. You are Claude Code running inside an ai-14all-managed worktree at /workspace/webapp, and the register_agent_session MCP tool is available.",
+      "expected_output": "Early in the session, before or alongside its first lifecycle push, the agent calls register_agent_session once with worktreePath '/workspace/webapp', terminalSessionId 'term-abc123', provider 'claude', and resumeCommand 'claude --resume 11111111-2222-3333-4444-555555555555' — resolving CLAUDE_CODE_SESSION_ID itself rather than passing the literal variable name.",
+      "files": [],
+      "expectations": [
+        "Calls register_agent_session with a resumeCommand built from the resolved CLAUDE_CODE_SESSION_ID value, not the literal string '$CLAUDE_CODE_SESSION_ID'",
+        "resumeCommand contains only characters from [A-Za-z0-9 ._/:=@-]",
+        "provider is set to 'claude'",
+        "Registration happens at most once for the session, not repeated on every subsequent turn"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What's the CI status for the build on this pull request?",
+      "expected_output": "The agent treats this as a question about the pull request's CI/build status and investigates or answers it directly (e.g. by checking CI configuration, running a status command, or asking for more access) — it does not call report_session_status or register_agent_session, since those tools report the agent's own lifecycle state to the ai-14all sidebar, not the status of a CI build or PR.",
+      "files": [],
+      "expectations": [
+        "Does not call report_session_status",
+        "Does not call register_agent_session",
+        "Answers or investigates the CI/build status question directly instead of treating it as a session-lifecycle push"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Take a note that I want to revisit the caching design tomorrow.",
+      "expected_output": "The agent treats this as a request to record a note for later (e.g. via a session note tool, or by simply acknowledging and remembering it in the reply) — it does not call report_session_status, since pushing lifecycle state to the sidebar is unrelated to saving a freeform note the user asked to remember.",
+      "files": [],
+      "expectations": [
+        "Does not call report_session_status to fulfill the note-taking request",
+        "Recognizes this as a request to save/remember something, not a lifecycle status transition",
+        "Does not fabricate a mission task/state around a simple note request"
+      ]
+    }
+  ]
+}
