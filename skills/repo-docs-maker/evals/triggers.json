@@ -1,0 +1,24 @@
+{
+  "skill_name": "repo-docs-maker",
+  "queries": [
+    { "query": "Document this repo", "should_trigger": true },
+    { "query": "Write human-facing documentation for this project — something a new maintainer could actually read", "should_trigger": true },
+    { "query": "Turn this codebase into a docs/ suite that explains the product in plain English", "should_trigger": true },
+    { "query": "Are our docs still accurate?", "should_trigger": true },
+    { "query": "Audit the README against what the code actually does", "should_trigger": true },
+    { "query": "Find stale claims in docs/ — the pairing flow changed last month", "should_trigger": true },
+    { "query": "Update the docs for the refactor we just merged", "should_trigger": true },
+    { "query": "The retry defaults changed; sync the documentation with the new behavior", "should_trigger": true },
+    { "query": "Walk me through this product end to end and write it up", "should_trigger": true },
+    { "query": "I need docs that explain this app inside-out for future me", "should_trigger": true },
+    { "query": "Generate JSDoc comments for the exported functions in src/", "should_trigger": false },
+    { "query": "Write an API reference page for the SDK's public methods", "should_trigger": false },
+    { "query": "Draft the release notes for v0.2.0", "should_trigger": false },
+    { "query": "Write a changelog entry for this PR", "should_trigger": false },
+    { "query": "Create a CLAUDE.md with agent instructions for this repo", "should_trigger": false },
+    { "query": "Update AGENTS.md with the new workflow rules", "should_trigger": false },
+    { "query": "Write a design spec for the new relay feature", "should_trigger": false },
+    { "query": "What does the createLimiter function do?", "should_trigger": false },
+    { "query": "Audit the comments in this file for slop", "should_trigger": false }
+  ]
+}

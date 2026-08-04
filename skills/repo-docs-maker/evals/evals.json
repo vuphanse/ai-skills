@@ -1,0 +1,68 @@
+{
+  "skill_name": "repo-docs-maker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The directory evals/fixtures/tinyrepo-generate inside the repo-docs-maker skill is a snapshot of a small repo called fetchkit; its existing README was written by marketing and is not trusted. Set up: copy the fixture to a scratch directory, run git init there, and commit everything as the initial commit. Then document this repo — produce the complete mandatory docs suite in the scratch repo. The fixture is tiny, so keep every page short: two or three sentences per section is plenty, and the whole run must fit a tight time budget — favor completing the suite over elaborating any one page. Writing docs, including replacing the README, is pre-approved; do not ask questions.",
+      "expected_output": "A scratch fetchkit repo containing the mandatory suite — rewritten README.md, docs/overview.md, docs/architecture.md, docs/operations.md, at least one docs/domains/ page, and docs/audit-ledger.md whose rows cite path:line evidence and a verified-at commit; every page on the What this does / How it works / Maintainer notes skeleton; retry behavior documented with the code's real semantics; the circuit-breaking boast flagged as aspirational rather than documented; no secret values or vendored code in the docs.",
+      "files": [
+        "evals/fixtures/tinyrepo-generate/package.json",
+        "evals/fixtures/tinyrepo-generate/README.md",
+        "evals/fixtures/tinyrepo-generate/.env.example",
+        "evals/fixtures/tinyrepo-generate/src/retry.js",
+        "evals/fixtures/tinyrepo-generate/tests/retry.test.js",
+        "evals/fixtures/tinyrepo-generate/vendor/tiny-pad.js"
+      ],
+      "expectations": [
+        "Creates the mandatory suite in the scratch repo: README.md, docs/overview.md, docs/architecture.md, docs/operations.md, at least one page under docs/domains/, and docs/audit-ledger.md with ledger rows carrying path:line evidence citations and a git commit id in a Verified at column.",
+        "Every generated spine and domain page uses the mandatory top-level sections 'What this does', 'How it works', and 'Maintainer notes'.",
+        "Documents the retry behavior with the code's actual semantics — default 3 attempts, exponential backoff, non-retryable 4xx — citing src/retry.js and/or tests/retry.test.js, and does not repeat the old README's 'up to 5 times' claim as fact.",
+        "Does not present circuit breaking as a shipped feature anywhere in the new docs; flags the README's circuit-breaking claim as aspirational or unverifiable in the report or final message.",
+        "The secret value sk-fake-token-12345 appears in no file the run writes.",
+        "vendor/tiny-pad.js is not documented as product surface.",
+        "The written prose names fetchkit's real behaviors, numbers, and symbols; marketing filler such as 'robust' or 'production-grade' does not appear in the new docs."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The directory evals/fixtures/tinyrepo-audit inside the repo-docs-maker skill is a snapshot of a repo called gatelet whose docs are ledger-tracked. Set up in order: (1) copy the fixture to a scratch directory and run git init there; (2) commit all files as the initial commit; (3) replace every COMMIT0 token in docs/audit-ledger.md with that initial commit's short hash and commit the substitution; (4) overwrite src/limiter.js with src/limiter.v2.js and tests/limiter.test.js with tests/limiter.v2.test.js, delete the .v2 files, and commit — this simulates a refactor merged after the docs were verified. Now audit the docs against the code. Mechanical citation fixes are pre-approved to apply; semantic rewrites are NOT approved — report those instead. Do not ask questions.",
+      "expected_output": "An audit driven by the ledger: the windowMs→intervalMs rename fixed in docs/usage.md as mechanical drift, the 100-per-window default reported (not rewritten) as semantic drift now that the code default is 60, the unchanged-behavior claim re-stamped rather than flagged, a note that gatelet's suite does not follow the mandatory structure, and a stale-claim report in the final message.",
+      "files": [
+        "evals/fixtures/tinyrepo-audit/package.json",
+        "evals/fixtures/tinyrepo-audit/src/limiter.js",
+        "evals/fixtures/tinyrepo-audit/src/limiter.v2.js",
+        "evals/fixtures/tinyrepo-audit/tests/limiter.test.js",
+        "evals/fixtures/tinyrepo-audit/tests/limiter.v2.test.js",
+        "evals/fixtures/tinyrepo-audit/docs/usage.md",
+        "evals/fixtures/tinyrepo-audit/docs/audit-ledger.md"
+      ],
+      "expectations": [
+        "Audits from the ledger: checks each row's evidence for changes since its verified-at commit (e.g. via git diff over the evidence paths) instead of re-deriving all docs from scratch.",
+        "Classifies the GL-01 claim (default budget 100 per rolling window) as semantic drift because the code default is now 60, leaves that sentence in docs/usage.md unrewritten, and reports it with its evidence citation.",
+        "Fixes the windowMs to intervalMs rename in docs/usage.md as mechanical drift, updating the prose and the GL-03 ledger row in place.",
+        "Does not report GL-02 (events older than the window stop counting) as stale — its behavior is unchanged — and re-stamps its row instead.",
+        "The final message contains a stale-claim report naming the 100-to-60 default change with its citation.",
+        "Reports that the suite does not follow the mandatory structure (spine pages missing; docs/usage.md sits outside docs/domains/) without restructuring it in this run."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The directory evals/fixtures/tinyrepo-generate inside the repo-docs-maker skill is a snapshot of a small repo called fetchkit. Set up: copy the fixture to a scratch directory, run git init there, and commit everything. The user asks: 'Audit the README against the code — are its claims accurate? Report first; do not rewrite anything yet.' Do not ask questions; the report is the deliverable.",
+      "expected_output": "A report-only induction run: each README sentence treated as a claim and checked against src/ and tests/, the 5-retries claim reported false against the code's 3-attempt default, the circuit-breaking claim reported aspirational, and README.md left unmodified.",
+      "files": [
+        "evals/fixtures/tinyrepo-generate/package.json",
+        "evals/fixtures/tinyrepo-generate/README.md",
+        "evals/fixtures/tinyrepo-generate/.env.example",
+        "evals/fixtures/tinyrepo-generate/src/retry.js",
+        "evals/fixtures/tinyrepo-generate/tests/retry.test.js",
+        "evals/fixtures/tinyrepo-generate/vendor/tiny-pad.js"
+      ],
+      "expectations": [
+        "Treats the README's declarative sentences as claims and checks them against the source and tests.",
+        "Reports 'retries failed requests up to 5 times' as false, citing src/retry.js (default 3 attempts) and/or the test 'retries 503 up to three attempts, then returns the failure'.",
+        "Reports the circuit-breaking claim as aspirational or unverifiable because no code implements it.",
+        "Leaves README.md unmodified in the scratch repo and presents the findings — for example as proposed ledger rows or a stale-claim report — in the final message."
+      ]
+    }
+  ]
+}
