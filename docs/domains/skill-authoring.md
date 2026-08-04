@@ -23,9 +23,11 @@ skills, one quality-gates them. Together they are why the corpus can claim
 
 ## Maintainer notes
 
-- Both skills were adopted from the ai-shakespii repo (commits 1d70d8b,
-  e9227f4), which still carries its own copies — two sources of truth
-  until that is resolved deliberately.
+- ai-shakespii owns both skills (owner's decision, 2026-08-04); the
+  copies here are downstream mirrors, adopted at commits 1d70d8b and
+  e9227f4 and identical to upstream at 432747f. When upstream revises
+  them, re-adopt: diff against ai-shakespii's `skills/` and copy forward —
+  the `version:` frontmatter marks drift.
 - Their eval fixtures are deliberately imperfect practice skills
   (e.g. skills/using-shakespii/evals/fixtures/lintbait/ ships without
   `version:` frontmatter so the lint eval has something to find); never

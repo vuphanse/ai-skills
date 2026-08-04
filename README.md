@@ -1,9 +1,11 @@
 # ai-skills
 
-Personal agent-skill corpus — the source of truth for every skill installed
-into my agent providers (`~/.claude/skills` and friends): sixteen skills,
-each a `skills/<name>/SKILL.md` with its references and evals, maintained
-against the [shakespii](https://github.com/vuphanse/ai-shakespii) anatomy
+Personal agent-skill corpus — the aggregation point for every skill
+installed into my agent providers (`~/.claude/skills` and friends): sixteen
+skills, each a `skills/<name>/SKILL.md` with its references and evals.
+Fourteen originate here; two — `authoring-skills` and `using-shakespii` —
+are owned upstream in [ai-shakespii](https://github.com/vuphanse/ai-shakespii)
+and mirrored here. All are maintained against the shakespii anatomy
 contract — linted, versioned, eval-backed, and installed through the gate,
 never hand-copied. It serves one maintainer and the agents acting on their
 behalf; nothing here is published for outside consumption.

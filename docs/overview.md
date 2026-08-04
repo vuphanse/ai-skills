@@ -3,9 +3,11 @@
 ## What this does
 
 ai-skills is a personal corpus of sixteen agent skills — packaged instruction
-sets that teach a coding agent a repeatable job. The corpus is the source of
-truth for what gets installed into the owner's agent providers
-(`~/.claude/skills` and friends). Its skills cluster into six behavior
+sets that teach a coding agent a repeatable job. The corpus is the
+aggregation point for what gets installed into the owner's agent providers
+(`~/.claude/skills` and friends); fourteen skills originate here, and two
+are mirrors owned upstream in ai-shakespii (see
+[skill-authoring](domains/skill-authoring.md)). Its skills cluster into six behavior
 domains, each with a page under `docs/domains/`:
 
 - **[workflow-orchestration](domains/workflow-orchestration.md)** — nine
