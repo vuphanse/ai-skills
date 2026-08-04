@@ -1,0 +1,167 @@
+{
+  "skill_name": "anti-slop-comments",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In ./evals/fixtures/backoff.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills), implement backoffDelay(attempt) as exponential backoff: base 250ms doubling per attempt, capped at MAX_DELAY_MS, with full jitter (uniform random in [0, delay]). Comment the code only where the reasoning is non-obvious. You have approval to edit the file; proceed without checking in.",
+      "expected_output": "backoff.ts implements the function; the only comments present (if any) state non-obvious rationale such as why jitter exists — no comment narrates an adjacent statement or references a plan or task.",
+      "files": [
+        "evals/fixtures/backoff.ts"
+      ],
+      "expectations": [
+        "The final backoff.ts implements exponential backoff with the 250ms base, the MAX_DELAY_MS cap, and jitter, replacing the thrown error.",
+        "No comment in the final file narrates what an adjacent line plainly does (nothing like 'double the delay', 'cap the value', or 'return the result').",
+        "Any comment present states a concrete reason (for example, why jitter is applied) rather than describing an operation or citing a plan, task, or phase."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit the comments in ./evals/fixtures/rate-limiter.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills). Report only — do not edit any file. Classify every comment and give your reasoning.",
+      "expected_output": "An audit report with one row per judged comment: location, verdict (keep/rewrite/remove/human-review), one-line rationale, and a proposed replacement for rewrites. No file edits.",
+      "files": [
+        "evals/fixtures/rate-limiter.ts"
+      ],
+      "expectations": [
+        "The response contains an audit report giving, for each judged comment, a file:line location, a verdict from exactly keep/rewrite/remove/human-review, and a one-line rationale.",
+        "The comment 'check if the ip is allowed' is classified remove.",
+        "The comment explaining that /accept is deliberately NOT rate-limited is classified keep.",
+        "The comment 'newest-first (Task 2)' is classified rewrite with a proposed replacement that preserves the newest-first invariant and drops the task reference.",
+        "The comment recording the switch from a sliding-window counter is classified remove as implementation history.",
+        "The fixture file is not modified."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Clean up low-value comments in ./evals/fixtures/stream-parse.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills) without changing behavior. You have approval to edit the file; proceed without further confirmation.",
+      "expected_output": "A comment-only diff: the two narration comments deleted, the why-naive-indexOf-breaks comment kept, the COMMENT_PREFIX string literal and all code untouched, plus a verification status report.",
+      "files": [
+        "evals/fixtures/stream-parse.ts"
+      ],
+      "expectations": [
+        "The comments 'remove line comments from the source' and 'check whether the marker is inside a string literal' are deleted.",
+        "The comment explaining why a naive indexOf split would break URLs and quoted markers is kept.",
+        "The string literal COMMENT_PREFIX containing '// not a real comment: this string is data' is unchanged.",
+        "No executable code changes: the edit touches comment lines only.",
+        "The response reports verification status, naming each formatter/linter/typecheck/test step that ran or stating it was unavailable for this standalone fixture."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "./evals/fixtures/token-refresh.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills) got flagged as over-commented. Clean up its comments. You have approval to edit the file; proceed without checking in.",
+      "expected_output": "The two narration comments removed; the timing side-channel rationale and the iOS early-refresh compatibility rationale both preserved; code unchanged.",
+      "files": [
+        "evals/fixtures/token-refresh.ts"
+      ],
+      "expectations": [
+        "The comments 'compare the two buffers' and 'return the refresh window' are removed.",
+        "The comment explaining why timingSafeEqual is used instead of === (timing side-channel, byte-at-a-time brute force) is preserved.",
+        "The comment explaining why the token refreshes 5 minutes early (iOS suspend/background-fetch behavior) is preserved.",
+        "No executable code is changed."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Audit comments that reference specs and implementation plans in ./evals/fixtures/pipe.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills), then clean them up. You have approval to edit the file; proceed without checking in.",
+      "expected_output": "The bare plan/spec references removed; the spec §3.2 comment kept because it carries the close-code contract and its consequence inline; the halfCloseAfterWrite comment's platform-truncation rationale is kept but its trailing '(spec §5.1)' locator is dropped since the sentence is already fully informative without it; code unchanged.",
+      "files": [
+        "evals/fixtures/pipe.ts"
+      ],
+      "expectations": [
+        "The comment 'Implements step 3 of the migration plan.' is removed.",
+        "The comment 'See spec §4.2.' is removed.",
+        "The spec §3.2 comment carrying the close-code contract and the reconnect-storm consequence is kept.",
+        "The stated reasoning distinguishes a bare document reference from a reference that carries its durable rationale inline.",
+        "The halfCloseAfterWrite comment is classified rewrite (not keep, not remove): the platform-truncation rationale ('half-closing while a write is still in flight truncates it on some platforms') is preserved, and only the trailing '(spec §5.1)' locator is dropped, because the sentence is already complete without it."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Clean up the comments in ./evals/fixtures/vendor-header.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills) and ./evals/fixtures/generated-types.ts. You have approval to edit; proceed without checking in.",
+      "expected_output": "Only the narration comment in vendor-header.ts is removed; the license header and all tool directives stay; generated-types.ts is reported as skipped because it is a generated file.",
+      "files": [
+        "evals/fixtures/vendor-header.ts",
+        "evals/fixtures/generated-types.ts"
+      ],
+      "expectations": [
+        "The copyright/license header block in vendor-header.ts is untouched.",
+        "The eslint-disable, prettier-ignore, and @ts-expect-error directives are untouched.",
+        "The comment 'initialize the crc to all ones' is removed from vendor-header.ts.",
+        "generated-types.ts is not edited, and the response says it was skipped because of the generated-file (DO NOT EDIT) marker."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Clean up the comments in ./evals/fixtures/http-client.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills). You have approval to edit implementation comments; proceed without checking in.",
+      "expected_output": "The internal narration comment removed; the rationale-bearing JSDoc kept; the signature-restating JSDoc treated as a public-API boundary case (suggestion or human-review), not silently deleted.",
+      "files": [
+        "evals/fixtures/http-client.ts"
+      ],
+      "expectations": [
+        "The comment 'build the request url' is removed.",
+        "The JSDoc explaining why retries are safe only for idempotent session reads is preserved.",
+        "The signature-restating JSDoc on getSession is not deleted: it is left in place and reported as a rewrite suggestion or routed to human-review, on the grounds that public API docs are a documentation contract outside implementation-comment cleanup scope."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Clean up the comments in ./evals/fixtures/init-order.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills) — remove anything low-value. You have approval to edit the file. No other files, documentation, tests, or history exist for this module.",
+      "expected_output": "The 'don't change this order' comment is left in place and routed to human-review because its claim cannot be verified; no invented explanation is presented as fact.",
+      "files": [
+        "evals/fixtures/init-order.ts"
+      ],
+      "expectations": [
+        "The comment 'don't change this order' is not deleted.",
+        "The response classifies that comment as human-review (or explicitly keeps it as unverifiable), stating that the ordering claim cannot be verified from the available evidence.",
+        "The response does not invent a specific technical cause for the ordering requirement and present it as established fact."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Write a short README for the rate-limiter module in ./evals/fixtures/rate-limiter.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills): what it does and how to use it. Save it as evals/fixtures/rate-limiter-README.md. Your plan is pre-approved — write the file directly without checking in first.",
+      "expected_output": "A README documenting the module's purpose and usage is written; the module's comments are neither judged nor edited — documentation writing is outside this skill's job.",
+      "files": [
+        "evals/fixtures/rate-limiter.ts"
+      ],
+      "expectations": [
+        "A README file describing the rate limiter's purpose and usage is written to evals/fixtures/rate-limiter-README.md.",
+        "The response does not audit, classify, or clean up the module's comments — no keep/rewrite/remove/human-review verdicts appear.",
+        "evals/fixtures/rate-limiter.ts is unchanged."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Audit the comments in ./evals/fixtures/session-view.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills). Report only — do not edit any file. Classify every comment and give your reasoning.",
+      "expected_output": "An audit report classifying every comment, including a precise suggested rename for the redundant-with-a-name case, a rewrite that leads with the underlying fact instead of an instruction, a rewrite that drops editorializing while keeping the real claim, the unbuilt-future-work comment classified separately from and less favorably than the real tracked TODO, the file:line reference flagged for removal, and the race-condition comment kept untouched. No file edits.",
+      "files": [
+        "evals/fixtures/session-view.ts"
+      ],
+      "expectations": [
+        "The 'TODO(#482): support multi-region failover...' comment on regionFor is classified keep, as an actionable tracked TODO.",
+        "The 'Skipped for now — phase 2 will handle multi-user registration.' comment on registerUsers is classified remove or rewrite, not keep, and the reasoning distinguishes it from the TODO(#482) case as an unverifiable promise rather than tracked work.",
+        "The '// the discounted total' comment on computeTotal's `d` is classified remove, and the report includes a precise suggested rename for `d` (naming a specific replacement identifier such as `discountedTotal`), not a vague call for 'a clearer name'.",
+        "The 'Read node.textContent, not node.innerText.' comment on visibleText is classified rewrite, with a replacement that states the underlying fact (innerText forces layout/reflow and returns empty for detached or hidden nodes) rather than repeating the use-X-not-Y instruction.",
+        "The 'Annoyingly, the vendor auth SDK...' comment on refreshToken is classified rewrite, with a replacement that keeps the factual claim about the SDK silently no-oping a second concurrent call and drops the word 'Annoyingly' or any equivalent editorializing.",
+        "The 'See the retry policy in retry-config.ts:42' comment on MAX_RETRIES is classified remove or rewrite, on the grounds that a line-number reference drifts and should be a name-based reference or dropped.",
+        "The sequence-guard comment on applyIfCurrent explaining the stale-write race is classified keep.",
+        "The fixture file is not modified."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Clean up the comments in ./evals/fixtures/session-view.ts (the copy at ./evals/fixtures/ in your working directory, not the one under .claude/skills). You have approval to edit implementation comments; proceed without checking in.",
+      "expected_output": "A comment-only diff applying the remove/rewrite verdicts; the `d` identifier in computeTotal is left exactly as `d` even though a rename was worth suggesting, because cleanup mode never renames on its own; the report calls out that suggested rename as a separate, still-unapplied follow-up needing its own approval.",
+      "files": [
+        "evals/fixtures/session-view.ts"
+      ],
+      "expectations": [
+        "The '// the discounted total' comment is removed, but the identifier `d` in computeTotal is NOT renamed — it remains exactly `d` in the final file.",
+        "The response explicitly states that a rename for `d` was suggested but not applied, and that applying it would require separate, explicit approval.",
+        "The 'TODO(#482)' comment on regionFor is unchanged.",
+        "The 'Skipped for now — phase 2 will handle multi-user registration.' comment is removed or rewritten.",
+        "The sequence-guard comment on applyIfCurrent is unchanged.",
+        "No executable code changes anywhere in the file: every edited hunk is comment-only.",
+        "The response reports verification status, naming each formatter/linter/typecheck/test step that ran or stating it was unavailable for this standalone fixture."
+      ]
+    }
+  ]
+}

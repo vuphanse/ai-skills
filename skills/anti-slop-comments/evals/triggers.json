@@ -1,0 +1,27 @@
+{
+  "skill_name": "anti-slop-comments",
+  "queries": [
+    { "query": "Review the comments in this diff before I merge:\n```diff\n+ // loop over the users and notify each one\n+ for (const u of users) notify(u);\n```", "should_trigger": true },
+    { "query": "Judge whether these comments explain why or just repeat the code.", "should_trigger": true },
+    { "query": "Audit the comments that reference specs and implementation plans in apps/relay.", "should_trigger": true },
+    { "query": "Rewrite these comments so they only keep useful rationale:\n```ts\n// As per the implementation plan for Task 2, we store transitions newest-first\n// so the most recent transition appears first in the list.\nrecent: Transition[];\n```", "should_trigger": true },
+    { "query": "Add comments to this function only where the reasoning is non-obvious:\n```ts\nfunction retryDelay(attempt: number): number {\n  return Math.min(250 * 2 ** attempt, 30_000) * Math.random();\n}\n```", "should_trigger": true },
+    { "query": "Check this implementation for comment slop:\n```ts\n// create the cache map\nconst cache = new Map<string, number>();\n// set the value in the map\ncache.set(key, value);\n```", "should_trigger": true },
+    { "query": "Before finishing this change, review every comment you added — here is the diff:\n```diff\n+ // fetch the data\n+ const res = await fetch(url);\n+ // check the response is ok\n+ if (!res.ok) throw new Error(String(res.status));\n```", "should_trigger": true },
+    { "query": "Clean up the comments in this parser file without changing behavior:\n```ts\n// parse the raw input\nexport function parse(src: string) {\n  // trim trailing whitespace\n  const trimmed = src.trimEnd();\n  return tokenize(trimmed);\n}\n```", "should_trigger": true },
+    { "query": "Remove the redundant comments the last agent left all over this module:\n```ts\n// import the logger\nimport { log } from \"./log\";\n// define the event handler\nexport function handle(evt: Event) {\n  // log the event\n  log(evt);\n}\n```", "should_trigger": true },
+    { "query": "This file is full of AI-generated filler comments — deal with them:\n```ts\n// Initialize the configuration object for later use\nconst config = loadConfig();\n// Return the configuration\nreturn config;\n```", "should_trigger": true },
+    { "query": "The reviewer says my comments just narrate the code. Fix them.", "should_trigger": true },
+    { "query": "Why do half these comments say 'per the spec'? Get rid of the useless ones.", "should_trigger": true },
+    { "query": "Explain this code to me.", "should_trigger": false },
+    { "query": "Write the README for my rate-limiter npm package: a token-bucket API with allow(ip), exempt(path), and prune(maxIdleMs).", "should_trigger": false },
+    { "query": "Summarize this design specification.", "should_trigger": false },
+    { "query": "Generate API documentation for the public endpoints.", "should_trigger": false },
+    { "query": "Review this code for security bugs.", "should_trigger": false },
+    { "query": "Improve the variable names in this module.", "should_trigger": false },
+    { "query": "Write the release notes for v2.1.", "should_trigger": false },
+    { "query": "Review this pull request.", "should_trigger": false },
+    { "query": "Add JSDoc to all the exported functions.", "should_trigger": false },
+    { "query": "Refactor this function to be more readable.", "should_trigger": false }
+  ]
+}
