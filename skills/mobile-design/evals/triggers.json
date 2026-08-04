@@ -1,0 +1,22 @@
+{
+  "skill_name": "mobile-design",
+  "queries": [
+    { "query": "Design the home screen for our React Native app", "should_trigger": true },
+    { "query": "This screen looks unpolished, can you improve it?", "should_trigger": true },
+    { "query": "Restyle the session list in the Expo app to feel calmer", "should_trigger": true },
+    { "query": "Review the UI of SessionDetailScreen.tsx and suggest design fixes", "should_trigger": true },
+    { "query": "Apply our design language to the new settings screen in the phone app", "should_trigger": true },
+    { "query": "Make the xavier phone app home screen easier to scan", "should_trigger": true },
+    { "query": "The cards on the mobile dashboard all look the same weight — fix the visual hierarchy", "should_trigger": true },
+    { "query": "Polish the empty state of the scan screen on iOS", "should_trigger": true },
+    { "query": "Design a status timeline screen for the phone client", "should_trigger": true },
+    { "query": "Fix push notification registration in the Expo app", "should_trigger": false },
+    { "query": "Design a landing page for our marketing website", "should_trigger": false },
+    { "query": "Write unit tests for HomeScreen.tsx logic", "should_trigger": false },
+    { "query": "Why is the FlatList re-rendering too often?", "should_trigger": false },
+    { "query": "Add a REST endpoint for session status", "should_trigger": false },
+    { "query": "Bump the Expo SDK to version 56", "should_trigger": false },
+    { "query": "Style the admin dashboard web page with Tailwind", "should_trigger": false },
+    { "query": "Debug why the phone app crashes on launch", "should_trigger": false }
+  ]
+}

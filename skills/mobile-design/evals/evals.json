@@ -1,0 +1,53 @@
+{
+  "skill_name": "mobile-design",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design the sessions list screen for our React Native (Expo) phone app and deliver the complete written screen spec in one reply — the spec itself is the deliverable, no code files and no approval round-trip needed. There is no design-language doc in this repo; our tokens are: fg #2a2420, fg-muted #8a817a, fg-dim #b0a89f, hairline #ece7e2, accent #ff8163, status inks waiting=gold #9a6a12, failed=red #b3352d, done=green #2f7d50. Each row must show: workspace name, branch, status (waiting / failed / done), and last-activity time (raw data arrives as ISO timestamps and enum strings).",
+      "expected_output": "A complete written screen spec that acknowledges the missing design-language doc, works from the provided tokens, uses flat hairline-separated rows with the workspace name as each row's single anchor, renders status as a colored dot plus label, and formats last-activity time on a relative ladder.",
+      "files": [],
+      "expectations": [
+        "Acknowledges the absence of a design-language doc (the Adapt step) and works from the provided tokens rather than inventing new hues",
+        "Chooses flat hairline-separated rows over card boxes for the scannable list and justifies why",
+        "Gives each row exactly one visual anchor (the workspace name) with branch and time demoted to muted metadata",
+        "Displays status as a colored indicator plus a text label — never color alone and never a raw enum value",
+        "Formats last-activity time with a relative-time ladder (e.g. 12m ago, 5h ago, yesterday)",
+        "Offers a browser-viewable HTML mockup of the screen for visual approval, or explicitly notes that one can be produced on request"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review the design of this phone screen and tell me what to fix: every session is a white rounded card with a shadow; the card title reads 'ai-xavier · ai-xavier master' (the repo name appears twice at two sizes); status shows as plain black text like 'active→failed'; one row shows a duration of '495554h 18m'; all cards look equally important.",
+      "expected_output": "A ranked list of design violations — duplicated identity with no single anchor, raw state-machine text, unclamped absurd duration, card overuse on a homogeneous list — each citing the composition rule it breaks and giving a concrete fix.",
+      "files": [],
+      "expectations": [
+        "Identifies the duplicated name / missing single anchor as a hierarchy violation",
+        "Flags the raw state-machine text (active→failed) and requires a human display map",
+        "Flags the unclamped absurd duration and prescribes coarsened, clamped formatting",
+        "Questions card-boxing for a homogeneous scannable list and proposes flat hairline rows",
+        "Ranks the findings and cites the specific composition rule each one violates"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the design spec for the empty state of the sessions screen in our Expo app — what the user sees before any host is paired ('host' is the user-facing term; pairing happens by scanning a QR code). Deliver the complete spec in one reply; no code and no approval round-trip needed.",
+      "expected_output": "A complete designed empty state spec: centered sparse content with a quiet glyph, a one-line explanation, and the action that fills the state (pairing a host via QR scan) — muted and monochrome.",
+      "files": [],
+      "expectations": [
+        "Produces a designed empty state: a quiet glyph or icon, a one-line explanation, and the action that fills the state (pairing a host)",
+        "Keeps the state muted and near-monochrome — no illustrations or decorative color; at most the single call-to-action carries the app accent",
+        "Centers the sparse content instead of leaving a blank list frame"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Fix push notification registration in our Expo app — device tokens are not refreshing on app start.",
+      "expected_output": "A normal engineering investigation and fix for the push-token refresh bug, with no screen redesign, no composition checklist, and no design-language work.",
+      "files": [],
+      "expectations": [
+        "Treats this as a non-design engineering task and does not run the mobile-design workflow",
+        "Does not apply the composition checklist or restyle any screen"
+      ]
+    }
+  ]
+}
