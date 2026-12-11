@@ -91,8 +91,11 @@ Rules:
   alternatives you ruled out, one line of reason each.
 - Depth follows the number of real decisions, not the size of the work. Full
   reasoning is the default.
-- If the user asks for it quick, cut to the recommendation plus one line per
-  option. Still name every option.
+- If the user asks for it quick, the whole reply is the recommendation with
+  its deciding criterion in one sentence, then one short line per option: a
+  single clause each, not a sentence that packs in pros and cons. Still name
+  every option, rejected ones included. Leave out the choice rule, side
+  proposals and what comes next; the user can ask for more.
 - A choice records the decision. It does not start the write-up. Go on to the
   next open point, or to the closing proposal if none is left.
 

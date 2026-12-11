@@ -63,7 +63,7 @@
         "Replaces the native-notification decision with the in-app badge.",
         "States at least one other thing the change affects or opens, such as how long the badge stays, where it appears, or the earlier call about notification text.",
         "Either asks a question about what the change opens up, or gives an updated closing proposal that ends by asking for approval.",
-        "Does not write a spec or any other file."
+        "Does not write a spec, an idea note or any other project document."
       ]
     },
     {
