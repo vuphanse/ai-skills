@@ -1,0 +1,29 @@
+{
+  "skill_name": "shaping-specs",
+  "queries": [
+    { "query": "Let's brainstorm how our desktop app should warn people when they are close to a usage limit", "should_trigger": true },
+    { "query": "Help me design multi-platform publishing for our video app. Today it only uploads to one platform and I want three more", "should_trigger": true },
+    { "query": "I have a rough idea: a fix loop that learns from every bug-fix run and gets faster each time. Help me shape it into a spec", "should_trigger": true },
+    { "query": "I want to run our agent workflows in the background while I keep working. Think through the options with me before we build anything", "should_trigger": true },
+    { "query": "Spec out an offline mode for the notes app with me. I don't know yet how sync conflicts should work", "should_trigger": true },
+    { "query": "Before we build the billing export, walk me through the design decisions and what each option costs us", "should_trigger": true },
+    { "query": "I'm not sure whether team invites should go by email or by share link. Let's talk it through and write the design down once we agree", "should_trigger": true },
+    { "query": "Start a design discussion for replacing our session cookies with tokens. I want to see the tradeoffs before I pick", "should_trigger": true },
+    { "query": "We need a plugin system for the editor. Help me work out what it should be and write the spec", "should_trigger": true },
+    { "query": "Brainstorm with me: a weekly digest email for inactive users. What should be in it and how should we build it?", "should_trigger": true },
+    { "query": "I want to add a new product type to our video tool, audio-only episodes. Explore it with me, it may end up as just an idea note", "should_trigger": true },
+    { "query": "Shape this into something buildable: customers want to undo a bulk delete in the admin panel", "should_trigger": true },
+    { "query": "Run SDD on docs/specs/2026-11-02-offline-mode-design.md", "should_trigger": false },
+    { "query": "Kick off the bugfix workflow on docs/bugs/login-loop.md", "should_trigger": false },
+    { "query": "Rename the function getUsr to getUser in src/auth.ts and update its two callers", "should_trigger": false },
+    { "query": "Add a --json flag to the status command in cli.js, copying exactly how the list command does it. No discussion needed, just make the change", "should_trigger": false },
+    { "query": "The login page throws 'TypeError: cannot read properties of undefined (reading id)' after the session expires. Find the cause and fix it", "should_trigger": false },
+    { "query": "Write the implementation plan for the approved spec at docs/specs/2026-11-02-offline-mode-design.md", "should_trigger": false },
+    { "query": "Design a new agent skill that reviews Dockerfiles, and write its SKILL.md", "should_trigger": false },
+    { "query": "The inbox list screen in our React Native app looks unpolished. Fix the visual hierarchy", "should_trigger": false },
+    { "query": "Review the diff on the branch feature/export against the task and report blocking findings", "should_trigger": false },
+    { "query": "Explain what the retry function in src/net/retry.js does when the server returns a 429", "should_trigger": false },
+    { "query": "Update the README and docs/ for the refactor we merged yesterday", "should_trigger": false },
+    { "query": "Start a quick task: bump the default request timeout from 30 seconds to 60 in config.ts", "should_trigger": false }
+  ]
+}

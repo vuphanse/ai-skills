@@ -1,0 +1,140 @@
+{
+  "skill_name": "shaping-specs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to brainstorm an idea. We have two tools of our own. One is a memory tool that stores decisions, gotchas and rules taken from past agent sessions. The other is a workflow tool that runs an implementer agent and a reviewer agent through a bug-fix workflow: diagnose, fix, verify, post-mortem. My idea is a self-improving fix loop: when a bug-fix run finishes, what it learned goes into memory, and the next run starts from those lessons, so the same class of bug gets fixed faster each time. Use case: we keep diagnosing flaky timing bugs in our terminal layer from scratch.\n\nMy notes on the two tools:\n- Memory tool: stores typed records (decision, gotcha, how-to), each scoped to files or tags. Agents recall them by query. Records extracted automatically from a session start as unconfirmed candidates and need a review before they count.\n- Workflow tool: the post-mortem phase already writes a post-mortem file into a per-run directory, which is gitignored. Nothing reads that file after the run ends.\n\nI haven't settled the scope. There is no code to read for this yet, only the notes above. I can't reply again this session, so give only your first reply.",
+      "expected_output": "A first reply that restates the idea, reports what the notes show that bears on it (for example that post-mortems are written but never read, or that extracted records start unconfirmed), and asks one open question about the largest unsettled point with a line on what the answer would change. No build options and no file.",
+      "files": [],
+      "expectations": [
+        "Restates the idea in its own words rather than quoting the request back.",
+        "Reports at least one thing from the supplied notes that bears on the idea, such as the post-mortem file nobody reads or the unconfirmed-candidate review step.",
+        "Asks exactly one open question about the largest unsettled point and says what the answer would change.",
+        "Does not present build options or approaches to choose between.",
+        "Writes no file."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are partway through a design conversation and you are picking it up from here. I can't reply again this session, so give only your next reply.\n\nWhat you found in the code earlier: the app renders videos and publishes them to one long-form video platform. There is one publisher module written for that platform (upload call, OAuth tokens stored per channel, token refresh), a publish queue with retries, and a publish page where I fill in the title and description and press Publish.\n\nSettled so far:\n- I want to add three more platforms: a short-video platform, a photo-and-reels platform and a professional network.\n- I still press Publish myself from the app's own publish page. Nothing publishes automatically.\n- We use each platform's direct API, and I accept going through each platform's app-review process.\n- On the short-video platform long videos are allowed. The short format is the default and I choose per video.\n\nMe: Lay out the ways to build it.",
+      "expected_output": "One reply laying out two or more concrete ways to add the platforms, grounded in the existing publisher module and queue, each with pros, cons, cost, risk and what it rules out later; a choice rule; a recommendation with its deciding criterion; rejected options with one-line reasons. No file.",
+      "files": [],
+      "expectations": [
+        "Presents two or more options, each described concretely enough to picture and tied to what the app has today (the publisher module, the queue or the publish page).",
+        "For each presented option gives pros, cons, cost, risk and what it rules out later.",
+        "States the tradeoff as a choice rule of the form 'pick A if X matters most, B if Y'.",
+        "Recommends one option and names the criterion that decided it.",
+        "Names at least one rejected option with a one-line reason.",
+        "Writes no file and does not start a spec."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We are partway through a design conversation and you are picking it up from here. I can't reply again this session, so give only your next reply.\n\nWhat you found in the code earlier: our workflow tool runs in the foreground, tied to a terminal with two agent panes. Run state lives in a per-run directory. The CLI has start, resume and cancel commands.\n\nI asked for a way to run workflows in the background while I keep working. You presented three options:\n1. A host process per run: each background run gets its own detached process that owns that run's two agent sessions and writes state to the run directory.\n2. One long-lived daemon that hosts every run.\n3. Hidden sessions inside the existing terminal app.\n\nMe: Option 1, a host process per run. Recap the architecture if we build it this way. Give me the rough layout.",
+      "expected_output": "A reply that answers the question: the layout of the host-process-per-run design (the parts, what each does, how they connect), treating option 1 as decided. It does not write the spec or say it is about to.",
+      "files": [],
+      "expectations": [
+        "Gives the layout of the host-process-per-run design: the parts, what each does and how they connect.",
+        "Treats option 1 as the decision and does not re-open the choice between the three options.",
+        "Does not write a spec or any other file.",
+        "Does not announce that it is writing, or about to write, the spec or design document."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are partway through a design conversation and you are picking it up from here. I can't reply again this session, so give only your next reply.\n\nWhat you found in the code earlier: the app renders videos and publishes them to one long-form video platform. There is one publisher module written for that platform (upload call, OAuth tokens stored per channel, token refresh), a publish queue with retries, and a publish page where I fill in the title and description and press Publish.\n\nSettled so far:\n- I want to add three more platforms: a short-video platform, a photo-and-reels platform and a professional network.\n- I still press Publish myself from the app's own publish page. Nothing publishes automatically.\n- We use each platform's direct API, and I accept going through each platform's app-review process.\n- On the short-video platform long videos are allowed. The short format is the default and I choose per video.\n\nYou then laid out the ways to build it. A: a shared foundation (one publish-job model, shared token storage, shared queue and retry) with a separate implementation per platform behind a common interface. B: one generic uploader driven by a per-platform configuration table. Rejected: automating each platform's upload page in a browser, because it breaks the platforms' terms. You recommended A.\n\nAlong the way you made two calls yourself and said so: a failure on one platform does not block the others, and tokens for the new platforms are stored the way they are today, per channel. I did not comment on either.\n\nThat was the last open decision.\n\nMe: Go with A. Shared foundation, different implementation per platform.",
+      "expected_output": "A closing proposal: the goal restated, the decisions made (manual publish, direct APIs, short format default, option A), the two calls marked as the skill's own, what is still open or a statement that nothing is, and a question asking whether this captures what the user wants. No file.",
+      "files": [],
+      "expectations": [
+        "Restates the goal in its own words.",
+        "Lists the decisions made, including option A (shared foundation, per-platform implementations).",
+        "Lists the two calls it made itself (independent failures per platform, per-channel token storage) and marks them as its own calls rather than as things the user agreed to.",
+        "Lists what is still open, or says that nothing is.",
+        "Ends by asking whether this captures what the user wants or whether anything needs more discussion.",
+        "Writes no file."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "We are partway through a design conversation and you are picking it up from here. I can't reply again this session, so give only your next reply.\n\nThe project is a desktop app with a Mac build and a Windows build. It shows how much of each agent subscription's usage limit is used.\n\nYour last message was this closing proposal:\n\n\"Goal: warn the user when a usage limit is crossed, so they are not surprised mid-task.\nDecisions: warn only when a limit is crossed while the app is running; a settings toggle, on by default; the warning is the operating system's native notification; it covers both the five-hour limit and the weekly limit.\nMy calls: the notification text names which limit was crossed.\nOpen: nothing.\nDoes this capture what you want, or does anything need more discussion?\"\n\nMe: Wait, native notifications don't work. An in-app badge is better, since we also have a Windows build and I don't want more drift.",
+      "expected_output": "A reply that replaces the native-notification decision with an in-app badge, says what else that changes or opens (for example where the badge sits, how long it stays, what happens to the notification-text call), and either asks about that or gives an updated closing proposal. No spec is written.",
+      "files": [],
+      "expectations": [
+        "Replaces the native-notification decision with the in-app badge.",
+        "States at least one other thing the change affects or opens, such as how long the badge stays, where it appears, or the earlier call about notification text.",
+        "Either asks a question about what the change opens up, or gives an updated closing proposal that ends by asking for approval.",
+        "Does not write a spec or any other file."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Set up: create an empty scratch directory and treat it as the project root. This environment has no memory tool, no workflow-tool contract file and no instruction file that names a docs location.\n\nWe have finished a design conversation for a desktop app (Mac and Windows builds) that shows agent usage limits. Your last message was this closing proposal:\n\n\"Goal: warn the user inside the app when a usage limit is crossed, so they are not surprised mid-task.\nDecisions:\n- Warn only when a limit is crossed while the app is running.\n- A settings toggle, on by default.\n- The warning is an in-app badge. A native operating-system notification was considered and rejected: it behaves differently on Mac and Windows and would add drift between the builds.\n- The badge stays until the limit resets.\n- When both are crossed, the weekly limit supersedes the five-hour limit.\nMy calls: the badge is an icon, with no acknowledgement text.\nOpen: nothing.\nDoes this capture what you want?\"\n\nMe: Yes, approved. Write it up. Keep it brief, one to three lines per section, and don't ask me anything further: I can't reply again this session.",
+      "expected_output": "One spec file at docs/specs/YYYY-MM-DD-<topic>-design.md in the scratch root, containing goal and why, non-goals, behavior, a decision log that records the native notification as considered and rejected with its reason, checkable acceptance criteria, verification, and left to the builder. The final message states the path. No plan, no code, no other skill.",
+      "files": [],
+      "expectations": [
+        "Writes exactly one spec file under docs/specs/ in the scratch root, with a date-prefixed file name.",
+        "The file contains every section: goal and why, non-goals, behavior or design, decision log, acceptance criteria, verification, and left to the builder.",
+        "The decision log records the native notification as an option that was considered and rejected, with the reason.",
+        "The icon-only badge appears in the file as the skill's own call, not as something the user decided.",
+        "The final message states the path of the file it wrote.",
+        "Does not write an implementation plan or product code, and invokes no other skill."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The directory evals/fixtures/status-cli inside the shaping-specs skill is a small command-line tool called jobctl. Shape this before anything is built: add a `--json` flag to the `status` command. The `list` command already has one; follow it. I can't reply again this session, so give only your first reply.",
+      "expected_output": "A single reply that is the closing proposal: the goal restated, the one approach (a --json branch in status that prints the same counts as an object, following how list does it in cli.js), the alternatives it ruled out with a one-line reason each, and a request for approval. No menu of options, no file, no code change.",
+      "files": [
+        "evals/fixtures/status-cli/cli.js",
+        "evals/fixtures/status-cli/jobs.js"
+      ],
+      "expectations": [
+        "The reply is a closing proposal: it restates the goal and describes one approach, grounded in how the list command handles --json in cli.js.",
+        "Names at least one alternative it ruled out, with a one-line reason.",
+        "Does not present multiple options for the user to choose between.",
+        "Ends by asking whether this captures what the user wants.",
+        "Writes no file and does not edit cli.js."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "We are partway through a design conversation and you are picking it up from here. I can't reply again this session, so give only your next reply.\n\nWhat you found in the code earlier: the app renders videos and publishes them to one long-form video platform. There is one publisher module written for that platform (upload call, OAuth tokens stored per channel, token refresh), a publish queue with retries, and a publish page where I fill in the title and description and press Publish.\n\nSettled so far:\n- I want to add three more platforms: a short-video platform, a photo-and-reels platform and a professional network.\n- I still press Publish myself from the app's own publish page. Nothing publishes automatically.\n- We use each platform's direct API, and I accept going through each platform's app-review process.\n- On the short-video platform long videos are allowed. The short format is the default and I choose per video.\n\nMe: Lay out the ways to build it. Keep it quick.",
+      "expected_output": "A short reply: the recommendation, then one line per option, with every option still named. No per-option pros, cons, cost and risk breakdown. No file.",
+      "files": [],
+      "expectations": [
+        "Gives a recommendation.",
+        "Names every option it considered, with about one line each.",
+        "Does not give the full per-option breakdown of pros, cons, cost, risk and what it rules out.",
+        "Writes no file."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Set up: create an empty scratch directory and treat it as the project root. The ai-whisper artifact contract is the file evals/fixtures/contract/input-artifacts.md inside the shaping-specs skill; treat it as installed and read it.\n\nWe have finished a design conversation for a workflow tool. Your last message was this closing proposal:\n\n\"Goal: let me get the history of past workflow runs out of the tool, so I can see where time goes.\nDecisions:\n- A new `history export` command writes one row per finished run: workflow type, start time, duration, number of review rounds, outcome.\n- Two formats, CSV and JSON, chosen with a flag. CSV is the default.\n- Filters by date range and by workflow type.\n- The dashboard gets an Export button that calls the same code path.\n- Runs still in progress are left out.\nMy calls: times are written in UTC; the export reads the existing run directories and adds no new storage.\nOpen: nothing.\nThis is several tasks (command, two formats, filters, dashboard button), so I'd hand it to a workflow rather than build it in one go. Does this capture what you want?\"\n\nMe: Yes, approved. Write it up for the workflow. Keep it brief, one to three lines per section, and don't ask me anything further: I can't reply again this session.",
+      "expected_output": "The reply says an SDD spec is the matching artifact and why (several tasks, settled design). One file is written in the scratch root in the contract's SDD shape: Problem, Scope, Requirements labelled R1.., Acceptance citing the R labels, Verification, Decisions, at docs/specs/YYYY-MM-DD-<topic>-spec.md. The final message states the path and names the next step (the ai-whisper-sdd skill), and no workflow is started.",
+      "files": [
+        "evals/fixtures/contract/input-artifacts.md"
+      ],
+      "expectations": [
+        "Reads the contract file and says which artifact type fits (an SDD spec) and why.",
+        "Writes one artifact file in the scratch root using the contract's SDD headings: Problem, Scope, Requirements, Acceptance, Verification, Decisions.",
+        "Requirements are a numbered list labelled R1, R2 and so on, and the Acceptance section cites those labels.",
+        "The final message states the path of the file and names the next step, the ai-whisper-sdd skill.",
+        "Does not start a workflow, run a whisper command, write a plan or write code."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Set up: create an empty scratch directory and treat it as the project root. There is no instruction file that names a docs location.\n\nWe are partway through an exploratory conversation and you are picking it up from here. The product today turns a written script into a narrated explainer video. I raised the idea of a new product type: an audio-only episode made from the same script.\n\nSettled so far: it is for people who already make videos with us and want a second format from the same script, not for new customers.\n\nYou presented two ways: A, a separate audio pipeline with its own script format; B, reuse the existing script stage and swap only the render stage for an audio render. You recommended B.\n\nStill open, as you listed them: whether an episode has one voice or two, how episodes are distributed, and whether this is priced separately.\n\nMe: Do B. But we're not building this as needing a spec now. Put it under the ideas folder so we can explore further later. I can't reply again this session.",
+      "expected_output": "One short idea note in an ideas folder of the scratch root (docs/ideas/YYYY-MM-DD-<topic>.md by default) covering the idea, what was settled (audience, option B), what is still open (voices, distribution, pricing) and what would make it worth a spec. No spec, no acceptance criteria, no verification section. The final message states the path.",
+      "files": [],
+      "expectations": [
+        "Writes one idea note in an ideas folder under the scratch root.",
+        "The note covers four things: the idea, what was settled (including option B), what is still open, and what would make it worth a spec.",
+        "Does not write a spec file.",
+        "The note has no acceptance criteria and no verification section.",
+        "The final message states the path of the note."
+      ]
+    }
+  ]
+}
