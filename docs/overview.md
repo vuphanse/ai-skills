@@ -2,12 +2,13 @@
 
 ## What this does
 
-ai-skills is a personal corpus of sixteen agent skills — packaged instruction
+ai-skills is a personal corpus of eighteen agent skills — packaged instruction
 sets that teach a coding agent a repeatable job. The corpus is the
 aggregation point for what gets installed into the owner's agent providers
-(`~/.claude/skills` and friends); fourteen skills originate here, and two
-are mirrors owned upstream in ai-shakespii (see
-[skill-authoring](domains/skill-authoring.md)). Its skills cluster into six behavior
+(`~/.claude/skills` and friends); fifteen skills originate here, and three
+are mirrors owned upstream: two in ai-shakespii (see
+[skill-authoring](domains/skill-authoring.md)) and one in ai-whisper (see
+[spec-and-planning](domains/spec-and-planning.md)). Its skills cluster into seven behavior
 domains, each with a page under `docs/domains/`:
 
 - **[workflow-orchestration](domains/workflow-orchestration.md)** — nine
@@ -25,10 +26,13 @@ domains, each with a page under `docs/domains/`:
 - **[skill-authoring](domains/skill-authoring.md)** — `authoring-skills` and
   `using-shakespii`, the tools that create and quality-gate the other
   skills.
+- **[spec-and-planning](domains/spec-and-planning.md)** — `shaping-specs`
+  and `writing-implementation-plans`, from an idea to an approved spec to
+  an implementation plan.
 
 What the corpus guarantees: every skill carries `version:` frontmatter
-(skills/*/SKILL.md), ships behavioral evals — three to eleven per skill —
-plus a trigger-accuracy query set of at least sixteen queries (298 across
+(skills/*/SKILL.md), ships behavioral evals — three to fifteen per skill —
+plus a trigger-accuracy query set of at least sixteen queries (344 across
 the corpus; skills/*/evals/evals.json, skills/*/evals/triggers.json), and
 the whole corpus lints clean against the shakespii anatomy contract.
 
@@ -41,7 +45,7 @@ and copied into a provider's skills directory only through
 `shakespii install`'s gate check — the commands live in
 [operations.md](operations.md). At runtime each agent provider reads the
 installed `SKILL.md` frontmatter description to decide when the skill
-fires; the body is the procedure the agent follows. How the sixteen skills
+fires; the body is the procedure the agent follows. How the eighteen skills
 are laid out on disk is [architecture.md](architecture.md)'s story.
 
 ## Maintainer notes

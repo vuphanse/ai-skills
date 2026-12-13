@@ -1,18 +1,20 @@
 # ai-skills
 
 Personal agent-skill corpus — the aggregation point for every skill
-installed into my agent providers (`~/.claude/skills` and friends): sixteen
+installed into my agent providers (`~/.claude/skills` and friends): eighteen
 skills, each a `skills/<name>/SKILL.md` with its references and evals.
-Fourteen originate here; two — `authoring-skills` and `using-shakespii` —
-are owned upstream in [ai-shakespii](https://github.com/vuphanse/ai-shakespii)
-and mirrored here. All are maintained against the shakespii anatomy
+Fifteen originate here; three are owned upstream and mirrored here —
+`authoring-skills` and `using-shakespii` in
+[ai-shakespii](https://github.com/vuphanse/ai-shakespii), and
+`writing-implementation-plans` in
+[ai-whisper](https://github.com/ai-creed/ai-whisper). All are maintained against the shakespii anatomy
 contract — linted, versioned, eval-backed, and installed through the gate,
 never hand-copied. It serves one maintainer and the agents acting on their
 behalf; nothing here is published for outside consumption.
 
 Docs:
 
-- [Overview](docs/overview.md) — what the corpus is, its six behavior
+- [Overview](docs/overview.md) — what the corpus is, its seven behavior
   domains, and what it guarantees.
 - [Architecture](docs/architecture.md) — the flat layout, per-skill
   anatomy, and the shakespii QA boundary.
@@ -23,6 +25,7 @@ Docs:
   [code-hygiene](docs/domains/code-hygiene.md),
   [mobile-ui-design](docs/domains/mobile-ui-design.md),
   [repo-documentation](docs/domains/repo-documentation.md),
-  [skill-authoring](docs/domains/skill-authoring.md).
+  [skill-authoring](docs/domains/skill-authoring.md),
+  [spec-and-planning](docs/domains/spec-and-planning.md).
 - [Audit ledger](docs/audit-ledger.md) — every docs claim, its evidence,
   and the commit it was last verified at.
