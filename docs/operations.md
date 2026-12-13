@@ -18,7 +18,7 @@ shakespii install skills/<name> --force # gate-checked install into the live cor
 - **Lint** accepts `--json` for machine-readable findings and `--corpus`
   to sweep the whole `skills/` root (usage per the shakespii CLI,
   external-cli; driving procedure in skills/using-shakespii/SKILL.md:36-51).
-  State at e9227f4: 16 skills, 0 errors, 1 warning.
+  State at 730d333: 18 skills, 0 errors, 1 warning.
 - **Test** runs deterministic checks by default; `--run` executes the LLM
   eval stages and `--triggers` adds trigger-accuracy measurement
   (skills/using-shakespii/SKILL.md:64-80). `shakespii bench` compares agent

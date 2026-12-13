@@ -2,7 +2,7 @@
 
 ## What this does
 
-One flat layout keeps sixteen independent skills uniform enough that a
+One flat layout keeps eighteen independent skills uniform enough that a
 single toolchain can lint, test, and install any of them without
 per-skill configuration.
 
@@ -10,14 +10,14 @@ per-skill configuration.
 
 - **Flat corpus.** Every skill is a directory directly under `skills/` —
   no nesting, no grouping directories. The repo tracks nothing else beside
-  `README.md` and `docs/` (git-tracked tree at e9227f4).
+  `README.md` and `docs/` (git-tracked tree at 730d333, apart from two stray `.DS_Store` files).
 - **Per-skill anatomy.** Each directory carries `SKILL.md` (mandatory),
   and optionally `references/` (deep-dive material the skill loads on
   demand), `evals/`, and a human-facing `README.md`. Example with all
   parts: skills/using-shakespii/.
 - **The frontmatter contract.** `SKILL.md` opens with YAML frontmatter
   declaring `name`, `description`, and `version` (skills/*/SKILL.md:2-4,
-  uniform across all sixteen). The description doubles as the trigger
+  uniform across all eighteen). The description doubles as the trigger
   contract — it is the only text a provider reads when deciding whether
   the skill fires.
 - **Eval shape.** `evals/evals.json` is `{skill_name, evals: [...]}` —

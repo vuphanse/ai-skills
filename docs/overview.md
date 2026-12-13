@@ -4,11 +4,14 @@
 
 ai-skills is a personal corpus of eighteen agent skills — packaged instruction
 sets that teach a coding agent a repeatable job. The corpus is the
-aggregation point for what gets installed into the owner's agent providers
-(`~/.claude/skills` and friends); fifteen skills originate here, and three
+aggregation point for the skills the owner maintains and installs into
+their agent providers (`~/.claude/skills` and friends); all eighteen are
+installed there, though not everything installed there comes from this
+repo. Fifteen skills originate here, and three
 are mirrors owned upstream: two in ai-shakespii (see
 [skill-authoring](domains/skill-authoring.md)) and one in ai-whisper (see
-[spec-and-planning](domains/spec-and-planning.md)). Its skills cluster into seven behavior
+[spec-and-planning](domains/spec-and-planning.md)). Its skills cluster into
+seven behavior
 domains, each with a page under `docs/domains/`:
 
 - **[workflow-orchestration](domains/workflow-orchestration.md)** — nine
