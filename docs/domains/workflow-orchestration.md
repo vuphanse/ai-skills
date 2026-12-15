@@ -24,9 +24,11 @@ loops — from a one-line user ask like "run SDD on docs/spec.md".
   fires `whisper workflow start`, and exits
   (skills/ai-whisper-quick-task/SKILL.md:3,13).
 - **In-run roles.** Three skills govern the agents a running workflow
-  spawns: `ai-whisper-plan-execution` structures the implementer's
-  subagent fan-out while the workflow handoff stays authoritative for
-  what to deliver (skills/ai-whisper-plan-execution/SKILL.md:3,14);
+  spawns: `ai-whisper-plan-execution` runs the implementer's per-task
+  loop (scripted briefs, fresh implementer subagents, controller-run
+  checks, spec-first reviews and a ledger) while the workflow prompt
+  stays authoritative for what to deliver
+  (skills/ai-whisper-plan-execution/SKILL.md:3,227);
   `ai-whisper-code-review` reviews the diff against the task artifact and
   reports only blocking findings
   (skills/ai-whisper-code-review/SKILL.md:3,47);
