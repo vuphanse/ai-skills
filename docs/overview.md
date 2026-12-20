@@ -7,11 +7,13 @@ sets that teach a coding agent a repeatable job. The corpus is the
 aggregation point for the skills the owner maintains and installs into
 their agent providers (`~/.claude/skills` and friends); all nineteen are
 installed there, though not everything installed there comes from this
-repo. Fifteen skills originate here, and four
+repo. Six skills are owned here, and thirteen
 are mirrors owned upstream: two in ai-shakespii (see
-[skill-authoring](domains/skill-authoring.md)) and two in ai-whisper (see
-[spec-and-planning](domains/spec-and-planning.md) and
-[workflow-orchestration](domains/workflow-orchestration.md)). Its skills cluster into
+[skill-authoring](domains/skill-authoring.md)) and eleven in ai-whisper
+(the ten `ai-whisper-*` skills, see
+[workflow-orchestration](domains/workflow-orchestration.md), and
+`writing-implementation-plans`, see
+[spec-and-planning](domains/spec-and-planning.md)). Its skills cluster into
 seven behavior
 domains, each with a page under `docs/domains/`:
 

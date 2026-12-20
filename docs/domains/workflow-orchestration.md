@@ -44,12 +44,13 @@ loops — from a one-line user ask like "run SDD on docs/spec.md".
 
 ## Maintainer notes
 
-- [ai-whisper](https://github.com/ai-creed/ai-whisper) owns
-  `ai-whisper-auto-run`, at `packages/cli/skills/ai-whisper-auto-run/`.
-  The copy here is a downstream mirror, adopted 2026-12-21 at 0.8.1 and
-  identical to upstream then. Never edit the mirror: change the skill in
-  ai-whisper, then copy the directory forward and confirm `diff -r` prints
-  nothing.
+- [ai-whisper](https://github.com/ai-creed/ai-whisper) owns all ten
+  skills, at `packages/cli/skills/<name>/`, because its workflow prompts
+  and CLI depend on them. Nine were first written here and moved
+  upstream; `ai-whisper-auto-run` was written there. The copies here are
+  downstream mirrors, all ten identical to upstream on 2026-12-21. Never
+  edit a mirror: change the skill in ai-whisper, then copy the directory
+  forward and confirm `diff -r` prints nothing.
 - Runtime dependency: the `whisper` CLI and an ai-whisper collab; none of
   these skills function outside that ecosystem.
 - The alias trap is documented in every alias: never bend one to another
