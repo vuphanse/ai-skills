@@ -28,10 +28,10 @@ loops — from a one-line user ask like "run SDD on docs/spec.md".
   loop (scripted briefs, fresh implementer subagents, controller-run
   checks, spec-first reviews and a ledger) while the workflow prompt
   stays authoritative for what to deliver
-  (skills/ai-whisper-plan-execution/SKILL.md:3,227);
+  (skills/ai-whisper-plan-execution/SKILL.md:3,212);
   `ai-whisper-code-review` reviews the diff against the task artifact and
   reports only blocking findings
-  (skills/ai-whisper-code-review/SKILL.md:3,47);
+  (skills/ai-whisper-code-review/SKILL.md:3,48);
   `ai-whisper-deliberation-craft` gives the Explorer research contract
   and Challenger attack taxonomy inside a Deliberation run
   (skills/ai-whisper-deliberation-craft/SKILL.md:3,11).

@@ -13,7 +13,7 @@ they work together in an ordinary session and inside a workflow.
   that stays open until the user approves closing, lays out every real
   decision with full option reasoning, then writes a spec or an idea note
   (skills/shaping-specs/SKILL.md:3).
-- **Writing and reviewing a plan.** `writing-implementation-plans` (v0.1.0)
+- **Writing and reviewing a plan.** `writing-implementation-plans` (v0.2.0)
   writes a plan from an approved spec, revises one after review findings,
   and reviews one against its spec
   (skills/writing-implementation-plans/SKILL.md:3). The plan carries a
@@ -28,6 +28,7 @@ they work together in an ordinary session and inside a workflow.
   `writing-implementation-plans`, at
   `packages/cli/skills/writing-implementation-plans/`, because its SDD
   workflow's plan-writing prompts depend on it. The copy here is a
-  downstream mirror, adopted 2026-12-13 and identical to upstream then.
+  downstream mirror, adopted 2026-12-13 and last copied forward at 0.2.0
+  on 2026-12-20, identical to upstream each time.
   Never edit the mirror: change the skill in ai-whisper, then copy the
   directory forward and confirm `diff -r` prints nothing.

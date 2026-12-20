@@ -34,7 +34,7 @@ domains, each with a page under `docs/domains/`:
   an implementation plan.
 
 What the corpus guarantees: every skill carries `version:` frontmatter
-(skills/*/SKILL.md), ships behavioral evals — three to fifteen per skill —
+(skills/*/SKILL.md), ships behavioral evals — three to eighteen per skill —
 plus a trigger-accuracy query set of at least sixteen queries (344 across
 the corpus; skills/*/evals/evals.json, skills/*/evals/triggers.json), and
 the whole corpus lints clean against the shakespii anatomy contract.
