@@ -46,9 +46,10 @@ loops — from a one-line user ask like "run SDD on docs/spec.md".
 
 - [ai-whisper](https://github.com/ai-creed/ai-whisper) owns all ten
   skills, at `packages/cli/skills/<name>/`, because its workflow prompts
-  and CLI depend on them. Nine were first written here and moved
-  upstream; `ai-whisper-auto-run` was written there. The copies here are
-  downstream mirrors, all ten identical to upstream on 2026-12-21. Never
+  and CLI depend on them. Most began in ai-whisper, were calibrated in
+  this repo in July 2026 and adopted back by ai-whisper on 2026-07-12;
+  changes since then are made upstream. The copies here are downstream
+  mirrors, all ten identical to upstream on 2026-12-21. Never
   edit a mirror: change the skill in ai-whisper, then copy the directory
   forward and confirm `diff -r` prints nothing.
 - Runtime dependency: the `whisper` CLI and an ai-whisper collab; none of
