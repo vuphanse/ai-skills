@@ -2,7 +2,7 @@
 
 | ID | Doc location | Claim | Evidence | Verified at |
 | -- | ------------ | ----- | -------- | ----------- |
-| AIS-01 | README.md § ai-skills | The repo is a corpus of agent skills, one `skills/<name>/SKILL.md` per skill (19 at verification) | skills/ — 19 `<name>/SKILL.md` files; `git ls-files` shows nothing else beside README.md, docs/ and two stray `.DS_Store` files | b51b06a |
+| AIS-01 | README.md § ai-skills | The repo is a corpus of agent skills, one `skills/<name>/SKILL.md` per skill (19 at verification) | skills/ — 19 `<name>/SKILL.md` files; `git ls-files` shows nothing else beside README.md, docs/ and `.gitignore` (which ignores `.DS_Store`) | cc998b3 |
 | AIS-02 | README.md § ai-skills | The corpus passes `shakespii lint skills --corpus` with zero errors (anatomy contract) | skills/ — full corpus; run-verified: `shakespii lint skills --corpus --json` → 19 skills, 0 errors, 1 warning | b51b06a |
 | AIS-03 | README.md § ai-skills | Every skill carries `version:` frontmatter in its SKILL.md | skills/*/SKILL.md:4 — 19/19 (0.1.0 baseline; ai-whisper-quick-task 0.1.1, mobile-design 0.2.0, authoring-skills 0.2.0, writing-implementation-plans 0.2.0, ai-whisper-deliberation-craft 0.2.0, ai-whisper-workflow 0.2.1, ai-whisper-code-review 0.3.0, using-shakespii 0.8.0, ai-whisper-auto-run 0.8.1, ai-whisper-plan-execution 1.1.0) | b51b06a |
 | AIS-04 | README.md § ai-skills | Every skill is eval-backed: `evals/evals.json` and `evals/triggers.json` present and non-empty | skills/*/evals/evals.json — 3–18 cases each; skills/*/evals/triggers.json — ≥16 queries each | b51b06a |

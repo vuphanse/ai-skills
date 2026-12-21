@@ -10,7 +10,7 @@ per-skill configuration.
 
 - **Flat corpus.** Every skill is a directory directly under `skills/` —
   no nesting, no grouping directories. The repo tracks nothing else beside
-  `README.md` and `docs/` (git-tracked tree at 730d333, apart from two stray `.DS_Store` files).
+  `README.md` and `docs/` (git-tracked tree at cc998b3, apart from a `.gitignore` that ignores `.DS_Store`).
 - **Per-skill anatomy.** Each directory carries `SKILL.md` (mandatory),
   and optionally `references/` (deep-dive material the skill loads on
   demand), `evals/`, and a human-facing `README.md`. Example with all
