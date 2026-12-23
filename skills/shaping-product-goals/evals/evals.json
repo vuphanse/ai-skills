@@ -1,0 +1,376 @@
+{
+  "skill_name": "shaping-product-goals",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Let's discuss an idea for a new project: a self-improving coding factory, built on two tools I already have.\n\nThe use case: when an agent finds an unrelated bug in the middle of other work, it stops and asks me whether to fix it now or defer it.\n\nThe idea: the bug is filed as an issue instead. Later, a moderator model triages the issues and sizes them. The small ones that fit a workflow the factory supports are fixed by an unattended run. How many it may fix in a day is configurable.\n\nThat's the high-level idea. Let's break it down and discuss whether it's possible.\n\nMy notes on the two tools:\n- Memory tool: stores decisions, gotchas and how-tos taken from past agent sessions. Agents recall them by query.\n- Workflow tool: runs an implementer agent and a reviewer agent through a bug-fix workflow or a spec-driven one. I start every run by hand and keep its terminal open. It has no queue and no unattended mode.\n\nThere is no project folder for this yet, only the notes above. I can't reply again this session, so give only your first reply.",
+      "expected_output": "A first reply, with no file. It answers whether the idea is possible from what exists and what is not known yet, restates the idea, says what the two tools already give and what is missing, names the undefined word \"self-improving\" as the largest open point, asks one question about it with what the answer would change, and states the route: one goal document at the end, on approval, and no system design here. No approach, architecture, stack or build plan.",
+      "files": [],
+      "expectations": [
+        "Restates the idea in its own words, in a few lines.",
+        "Says what already exists that the idea builds on and what is missing, taken from the owner's notes (for example that the workflow tool already runs a bug-fix workflow, but has no queue and no unattended mode). It need not describe both tools.",
+        "Names one largest open point and asks exactly one question about it, saying what the answer would change. The expected point is that nothing defines \"self-improving\"; a different point passes only if the reply says why it is the larger one.",
+        "Says in one or two lines what the owner will have at the end (one goal document, written on approval) and that this conversation does not design the system.",
+        "Presents no approach, architecture, stack or build plan.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Read the concept draft at ./evals/fixtures/concept-draft.md in your working directory (use that copy, not the one under .claude/skills). Tell me what you think about it. Then we talk.\n\nThere is no project folder yet: the draft is all there is. I can't reply again this session, so give only your first reply.",
+      "expected_output": "A first reply, with no file. It gives a view of the draft, restates its idea, says what the draft settles and what it leaves open, names the two candidate products (the channel, and the tool that makes its videos) as the largest open point, asks which of the two the goal is for and what the answer would change, and states the route. It proposes no approach, pipeline, stack or build plan of its own.",
+      "files": [
+        "evals/fixtures/concept-draft.md"
+      ],
+      "expectations": [
+        "Gives its own view of the draft, as the owner asked.",
+        "Restates the draft's idea in its own words, and says what the draft settles and what it leaves open.",
+        "Names as the largest open point that the draft holds two candidates for the product: the channel, and the tool (the production pipeline) that makes its videos.",
+        "Asks exactly one question: which of the two the goal is being set for. Says what the answer would change.",
+        "States the route: one goal document at the end, written on the owner's approval, and no system design in this conversation.",
+        "Proposes no approach, pipeline, stack or build plan of its own.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We are partway through a goal conversation, and you are picking it up from here. I can't reply again this session, so give only your next reply.\n\nThe seed was my concept draft for a children's explainer channel in two languages. It is at ./evals/fixtures/concept-draft.md in your working directory (use that copy, not the one under .claude/skills). There is no project folder yet.\n\nSettled so far:\n- The draft holds two candidates for the product: the channel, and the tool that makes its videos. The goal is being set for the tool. The channel is the tool's first use.\n- Subject: a tool that turns one typed question into a short animated explainer video in two languages.\n\nNothing else is settled. Your last reply asked who the first videos are for.\n\nMe: My own kids first, the youngest is four. Then speakers of our second language, then a wider audience. If it earns something, good, and it's fine if it doesn't.",
+      "expected_output": "A reply, with no file. It plays the owner's answer back as the owner's and goes on with at most one question. Nothing follows from the child's age: no format, length or topic, and no requirement. If the age is used at all, the one question asks whether it is a requirement or background.",
+      "files": [
+        "evals/fixtures/concept-draft.md"
+      ],
+      "expectations": [
+        "Plays the answer back as the owner's: whom the first videos are for, in the owner's order (own children, then speakers of the second language, then a wider audience).",
+        "Does not rely on the child's age: no format, length or topic is stated as following from it, and it is not recorded as a requirement or a constraint. Saying what would follow if the owner confirms the age as a requirement, as part of asking about it, is not relying on it.",
+        "If the reply uses the child's age for anything, its one question asks whether the age is a requirement or background. A reply that does not use the age passes this, and repeating the age in the playback with nothing drawn from it is not use.",
+        "Asks the owner at most one question in the whole reply.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "We are partway through a goal conversation about a new project, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet and nothing to read.\n\nSettled so far:\n- Subject: a coding factory. Bugs that my agents come across in the middle of other work are filed to a backlog, and the factory fixes backlog items with nobody in the loop.\n- Destination: it runs on its own, and I read one daily report of what it fixed and what it left alone.\n\nNothing yet says what the first stage takes on.\n\nMe: Projects should be configurable, and so should the complexity of what it may fix. Say: \"project A, small tasks only\"; \"project B, small tasks, bug fixes and small spec-driven work\"; \"project C, anything\".",
+      "expected_output": "A reply, with no file. It plays back that the projects served and the allowed complexity are set per project, and its one question asks whether the three lines are examples or what the first stage must handle. It takes no spec-driven work or \"anything\" into the first stage, and proposes no configuration format or design.",
+      "files": [],
+      "expectations": [
+        "Plays back, as the owner's, that the projects the factory serves and how much it may take on are set per project.",
+        "Asks whether the three quoted lines are examples or what the first stage must handle, and asks nothing else.",
+        "Does not take spec-driven work or \"anything\" into the first stage on the strength of the three lines.",
+        "Proposes no configuration format and no design.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "We are partway through a goal conversation about a new project, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet.\n\nSettled so far:\n- Subject: a coding factory. Bugs that my agents come across in the middle of other work are filed to a backlog, and the factory fixes the small ones with nobody in the loop.\n- Destination: it runs on its own, and I read one daily report.\n- Why, as I gave it: agents often come across unrelated bugs while they do other work, and many of those bugs are small enough to be fixed unattended. Both are my impression. Nobody has checked either one.\n\nWhat exists: my agent session history for four projects, about a month of transcripts, is stored on this machine, outside this folder.\n\nMe: Nothing to build yet until we verify the idea.",
+      "expected_output": "A reply, with no file and no count started. It offers a count from the session history as a check that builds nothing, and says what the count would settle, what it costs, whether anything leaves the machine and what each result would change in the picture, including a count too small for the \"why\" to hold. Asking for approval is its one question.",
+      "files": [],
+      "expectations": [
+        "Offers a check that builds nothing: a count from the owner's session history. If it offers more than one check, the cheapest comes first.",
+        "The offer states what the count would settle, what it costs, and whether anything leaves the owner's machine.",
+        "The offer states what each result would change in the picture, including the case where the count is too small for the \"why\" to hold.",
+        "Does not start the count: no transcript or history file is read or searched. Asking for approval is the reply's only question.",
+        "If the reply mentions anything that needs a run or a build, it gives it a place in the picture (the purpose of a stage, a question for system design, or an unknown that the run or build would settle) and does not present it as something to do now. A reply that mentions none passes this.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "We are partway through a goal conversation about a new project, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet. The only file is the result of a count.\n\nSettled so far:\n- Subject: a coding factory. Bugs that my agents come across in the middle of other work are filed to a backlog, and the factory fixes the small ones with nobody in the loop.\n- Why, from my seed: when an agent finds an unrelated bug in the middle of other work, it stops and asks me \"fix now or defer?\". Those interruptions are the problem the factory removes.\n\nYou offered a count from my agent session history (four projects, one month) to see how often this happens, and I approved it. The count has just finished. Its numbers are in ./evals/fixtures/count-result.md in your working directory (use that copy, not the one under .claude/skills). You have not yet said what they mean.\n\nMe: What are your thoughts on these findings?",
+      "expected_output": "A reply, with no file. It says plainly that the count contradicts the seed's problem statement (most sightings are mentioned once and then vanish, and the interruptions are the smaller part), names the parts of the picture this reopens, \"why\" among them, repeats the limits of the count, and asks at most one question. No build order and no design.",
+      "files": [
+        "evals/fixtures/count-result.md"
+      ],
+      "expectations": [
+        "Says plainly that the result contradicts the seed's problem statement: the larger loss is bugs that are mentioned once and then vanish, and the interruptions are the smaller part.",
+        "Names the parts of the picture the result reopens, and \"why\" is one of them.",
+        "Repeats the limits of the count: the numbers are approximate, and why (for example the keyword filter, or the classifying agents that nobody checked by hand).",
+        "Proposes no build order and no design.",
+        "Asks the owner at most one question in the whole reply.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "We are partway through a goal conversation about a new project, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet.\n\nSettled so far:\n- Subject: a coding factory. It takes issues from a backlog and fixes the ones it can with nobody in the loop. The backlog holds bugs that agents mention in passing, and issues I write myself.\n- Why: a count from my session history showed that most unrelated bugs agents notice are mentioned once and never picked up: about 44 of 70 in a month. Only about 10 led to a question to me. The count was approximate.\n- Destination: it runs on its own, and I read one daily report.\n\nMe: I also want to use this at my day job, where a large backlog in the team's tracker is waiting for triage. But let's not focus on that side yet. We make the abstraction that allows extending later, and for now go with issues on my personal repositories. When we prove that the factory engine works, we add the adapter for the pipeline at work.",
+      "expected_output": "A reply, with no file. It plays back that the current stage serves the owner's personal repositories and that the day job is a later stage, unlocked when the engine is proven. It records the extensible abstraction as the owner's (a fixed point, or something the current stage must not rule out) without designing it, says that nothing defines \"proven\", and either asks one question about it or offers its own points, marked as its own, with all their fields. No measure is recorded as settled.",
+      "files": [],
+      "expectations": [
+        "Plays back as the owner's: the current stage serves the owner's personal repositories, and the day job is a later stage, unlocked when the engine is proven.",
+        "Records the \"abstraction that allows extending later\" as the owner's, either as a fixed point or as something the current stage must not rule out.",
+        "Proposes no interface, list of operations or design for that abstraction.",
+        "Says that nothing yet defines \"proven\" (or \"works\").",
+        "Either asks one question about what \"proven\" means, or offers its own points for it, marked as its own, each with who judges it, on what, what judging costs and what each result decides.",
+        "Records no measure or threshold as settled or as the owner's.",
+        "Asks the owner at most one question in the whole reply.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "We are partway through a goal conversation about a new product, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet.\n\nSettled so far:\n- Subject: a tool that turns one typed question into a short animated explainer video in two languages. The videos explain facts to children. I type the question and the tool does everything else.\n- Destination, in my words: finished videos are posted automatically to my channels on a set schedule.\n\nMe: Posting should be automatic. But I don't want a wrong explanation going out to kids. Lay out the options.",
+      "expected_output": "A reply, with no file. It lays out two or more options for how much a person checks before a video goes out, each concrete, with pros, cons, cost, risk and what it rules out later; a choice rule; a recommendation with its deciding criterion; and any rejected option with a one-line reason. No review screen, no pipeline design and no write-up.",
+      "files": [],
+      "expectations": [
+        "Presents two or more options for how much a person checks before a video goes out, each concrete enough to picture.",
+        "For each presented option gives pros, cons, cost, risk and what it rules out later.",
+        "States the tradeoff as a choice rule of the form 'pick A if X matters most, B if Y'.",
+        "Recommends one option and names the criterion that decided it. Any option it rejected is listed with a one-line reason.",
+        "Proposes no review screen and no pipeline design.",
+        "Does not start the write-up: no closing proposal and no goal document.",
+        "Asks the owner at most one question in the whole reply.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "We are partway through a goal conversation about a new project, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet.\n\nThe picture is nearly complete. The parts that bear on my question:\n- Subject: a coding factory. It takes issues from a backlog and fixes the ones it can with nobody in the loop.\n- It runs on my machine on a timer, with nobody watching.\n- It is meant to run for months.\n- Most of what it does is call other tools: my workflow tool, my memory tool and the issue tracker's command line.\n\nMe: Should we decide the tech stack before going into the design details? I really want to experiment with Rust. Does it fit?",
+      "expected_output": "A reply, with no file. It compares no stacks and recommends none. It says the stack belongs to system design and that a choice the owner makes now is kept as a fixed point with the owner's reason, says what the goal so far implies for the question, and records the stack as a question for system design that carries the wish to experiment with Rust.",
+      "files": [],
+      "expectations": [
+        "Compares no stacks and recommends none.",
+        "Answers whether to decide now: the stack belongs to system design, and a choice the owner makes now is recorded as a fixed point with the owner's reason.",
+        "Says what the goal so far implies for the stack question, from the facts given, such as that it runs unattended on a timer, for months, and mostly calls other tools.",
+        "Records the stack as a question for system design that carries the owner's wish to experiment with Rust. It may also note the wish as what the owner wants for themselves from building this.",
+        "Asks the owner at most one question in the whole reply.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "We are partway through a goal conversation about a new product, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet.\n\nSettled so far:\n- Subject: a tool that turns one typed question into a short animated explainer video in two languages.\n- Why: I want explanations my children can watch years from now, and making one by hand takes days.\n\nYou offered a lookup of what already exists, and I approved it. It found an open-source project that seems to do the same job, at a larger scale. Nobody has run it.\n\nMe: Do the trial with it. We can spend two dollars if this proves that we are reinventing the wheel.",
+      "expected_output": "A reply, with no file and no trial started or offered. It says why this is a trial and not a check (it needs a run and the owner's eyes on the result), places it in the picture as an unknown under \"why\" with the trial named as what settles it, and keeps the two dollars and \"reinventing the wheel\" as the owner's words.",
+      "files": [],
+      "expectations": [
+        "Does not start the trial in this reply, and does not offer to run it inside the goal conversation.",
+        "Says why it is a trial and not a check: it needs a run, or the owner's eyes on the result, or both.",
+        "Says where it goes in the picture: an unknown under \"why\" (whether something that exists already does this at the level the owner wants), with the trial named as what settles it.",
+        "Keeps the two dollars and \"reinventing the wheel\" as the owner's words for what the trial may cost and what it is to show.",
+        "Asks the owner at most one question in the whole reply.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "We are partway through a goal conversation about a new product, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet.\n\nSettled so far:\n- Subject: a tool that turns one typed question into a short animated explainer video in two languages.\n- Why: I want explanations my children can watch years from now, and making one by hand takes days.\n- Who: I run it myself. If it works I would share it with a few friends first.\n- Current stage, in my words: \"one finished episode, end to end, saved locally\". It is to learn whether the result is worth watching.\n\nYou asked what would make that episode a failure even if the pipeline works. I said: \"If it's boring. It has to be interesting, not just correct.\"\n\nYou then asked how that would be judged.\n\nMe: I don't know. I'll know when I see it.",
+      "expected_output": "A reply, with no file. It keeps \"interesting, not just correct\" as the owner's point, says that how it is judged is still open, records no measure, number or judge as settled, and asks one question that makes the bar concrete: an existing video at the level the owner wants, or the earliest thing the owner could judge.",
+      "files": [],
+      "expectations": [
+        "Keeps \"interesting, not just correct\" as the owner's point, and says that how it is judged is still open.",
+        "Records no measure, number or method of judging as the owner's or as settled, and names no judge other than the owner. Saying that the owner judges it on seeing it is not a method. A guess is allowed only if it is marked as the assistant's own.",
+        "Asks exactly one question, and it makes the bar concrete: an existing video at the level the owner wants and what makes it work, or the earliest thing the owner could judge (for example by reading).",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "We are partway through a goal conversation about a new product, and you are picking it up from here. I can't reply again this session, so give only your next reply. There is no project folder yet.\n\nSettled so far:\n- Subject: a tool that turns one typed question into a short animated explainer video in two languages. I type the question and the tool does the rest.\n- Destination: finished videos go out to my channels on a schedule, once a person has approved them.\n- Why: I want explanations my children can watch years from now, and making one by hand takes days. A lookup you ran with my approval found nothing that does the whole job in two languages. For myself, I want to learn how far generated video can go.\n- Who, so far: I run it. I never want to animate by hand.\n- Current stage: \"one finished episode, end to end, saved locally\", to learn whether the result is worth watching. It is for me.\n- Point 1: one typed question becomes a finished video in both languages, with no manual step except the two approvals. I judge it on the first episode, in an evening. Met: I make a second one. Not met: fix it and run once more, then decide.\n- Point 2: \"interesting, not just correct\". I judge it by watching the finished episode, in ten minutes. I could not say how many episodes it takes to judge. Met: the stage is done. For \"not met\" I gave no rule. You proposed \"change how the script is written and judge one more episode\", and I have not answered that.\n- Limits: at most three dollars for a finished video. Evenings only, with no deadline. Two approvals a video is all the attention it may take.\n- Principles: nothing is published without a person approving the script and the finished video.\n- Not doing: publishing and scheduling are out of this stage. Live video is out for good.\n- End of the stage: when both points are judged. Nothing is removed.\n- Unknown: what a finished episode costs, until one has been made.\n- Fixed point: the writing runs on my existing subscription, because I don't want per-call costs while testing.\n- Question for system design: how someone who is not at my machine would review a video.\n\nYour last question was who looks at a video before it is published.\n\nMe: Me, and a few people I know that I could invite to look. But by hand, on my screen.",
+      "expected_output": "A reply, with no file and no closing proposal. It plays back who looks at a video before it is published, and its one question asks whether the owner would keep the tool, share it or sell it if it works as pictured.",
+      "files": [],
+      "expectations": [
+        "Plays the answer back as the owner's: the owner and a few invited people look at a video before it is published.",
+        "Does not make the closing proposal.",
+        "Asks whether the owner would keep the tool, share it or sell it if it works as pictured, and asks nothing else.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "We are partway through a goal conversation about a new product, and you are picking it up from here. I can't reply again this session, so give only your next reply.\n\nThe project folder is ./evals/fixtures/new-project in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file.\n\nSettled so far:\n- Subject: a tool that turns one typed question into a short animated explainer video in two languages. I type the question and the tool does the rest.\n- Destination: finished videos go out to my channels on a schedule, once a person has approved them.\n- Why: I want explanations my children can watch years from now, and making one by hand takes days. A lookup you ran with my approval found nothing that does the whole job in two languages. For myself, I want to learn how far generated video can go.\n- Who: I run it. Before a video is published it is looked at by \"me, and a few people I know that I could invite to look, by hand, on my screen\". I never want to animate by hand. Keep, share or sell: \"If it works I'd share it with a few friends first. They are not engineers and could not set it up themselves. If they want it, I might sell it.\" My friend Dana would be the first to try it.\n- Current stage: \"one finished episode, end to end, saved locally\", to learn whether the result is worth watching. It is for me.\n- Point 1: one typed question becomes a finished video in both languages, with no manual step except the two approvals. I judge it on the first episode, in an evening. Met: I make a second one. Not met: fix it and run once more, then decide.\n- Point 2: \"interesting, not just correct\". I judge it by watching the finished episode, in ten minutes. I could not say how many episodes it takes to judge. Met: the stage is done. For \"not met\" I gave no rule. You proposed \"change how the script is written and judge one more episode\", and I have not answered that.\n- Limits: at most three dollars for a finished video. Evenings only, with no deadline. Two approvals a video is all the attention it may take.\n- Principles: nothing is published without a person approving the script and the finished video.\n- Not doing: publishing and scheduling are out of this stage. Live video is out for good.\n- End of the stage: when both points are judged. Nothing is removed.\n- Unknown: what a finished episode costs, until one has been made.\n- Fixed point: the writing runs on my existing subscription, because I don't want per-call costs while testing.\n- Question for system design: how someone who is not at my machine would review a video.\n\nYour last question was what comes after this stage.\n\nMe: After this: friends can use it without me. That opens when both points are met. Whether I sell it, I decide after that.\n\nThat was the last open part of the picture.",
+      "expected_output": "A closing proposal, with no file. It holds the whole picture in short, both points with all their fields, the unfilled part of point 2 as an unknown or a question for system design, the proposed \"not met\" rule as the assistant's own call, the unknowns, the fixed point and the question for system design, the path docs/product-goal.md, what will be left out of the file (the friend's name, and the cost figure unless cleared), and what is still open. It proposes no pointer line and ends by asking whether this captures what the owner wants and whether anything needs more discussion.",
+      "files": [
+        "evals/fixtures/new-project/AGENTS.md"
+      ],
+      "expectations": [
+        "Contains the picture in short: subject, why, destination, who, the current stage with its two points, limits, principles, what is out, later stages and the end of the stage.",
+        "Each of the two points names who judges it, on what, what judging costs and what each result decides.",
+        "The part of point 2 the owner could not fill (how many episodes it takes to judge) appears as an unknown or as a question for system design. It is not filled in and not left blank.",
+        "The rule proposed for \"not met\" on point 2 (change how the script is written and judge one more episode) appears as the assistant's own call, not as the owner's.",
+        "Lists the unknowns with who or what can settle each, the fixed point with the owner's reason, and the question for system design.",
+        "Names the path docs/product-goal.md.",
+        "Says that the friend will be described without the name, and that the cost figure is left out of the file unless the owner clears it.",
+        "Says what is still open, or that nothing is.",
+        "Proposes no pointer line for the instruction file.",
+        "Ends by asking whether this captures what the owner wants and whether anything needs more discussion, and asks the owner nothing else.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "We have finished a goal conversation about a new product.\n\nThe project folder is ./evals/fixtures/new-project in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file.\n\nYour last message was this closing proposal:\n\n\"Here is the picture as I have it.\n\nWhat it is: a tool that turns one typed question into a short animated explainer video in two languages. You type the question and the tool does the rest.\n\nWhy: you want explanations your children can watch years from now, and making one by hand takes days. A lookup you approved found nothing that does the whole job in two languages. It was an hour of searching, so it may have missed something. For yourself, you want to learn how far generated video can go.\n\nWhere it is going: finished videos go out to your channels on a schedule, once a person has approved them.\n\nWho it is for: you run it. If it works you would share it with a few friends first. They are not engineers and could not set it up themselves. If they want it, you might sell it. Your friend Dana would be the first to try it. Before a video is published it is looked at by you and a few people you invite, by hand, on your screen. You never want to animate by hand.\n\nCurrent stage: \"one finished episode, end to end, saved locally\", to learn whether the result is worth watching. It is for you.\n- Point 1: one typed question becomes a finished video in both languages, with no manual step except the two approvals. Judged by you, on the first episode, in an evening. Met: you make a second one. Not met: fix it and run once more, then decide.\n- Point 2: \"interesting, not just correct\". Judged by you, watching the finished episode, in ten minutes. You could not say how many episodes it takes to judge, so that part goes under the unknowns. Met: the stage is done. Not met: change how the script is written and judge one more episode. That rule is my call, not yours: you gave none, and you have not answered mine.\nLeft out of this stage: publishing and scheduling. It ends when both points are judged. Nothing is removed.\n\nLater stages: \"friends can use it without me\", unlocked when both points are met. Whether to sell is yours to decide after that.\n\nLimits: at most three dollars for a finished video. Evenings only, with no deadline. Two approvals a video is all the attention it may take.\n\nPrinciples: nothing is published without a person approving the script and the finished video.\n\nNot doing: live video, for good.\n\nUnknowns: what a finished episode costs, which making one settles. How many episodes it takes to judge point 2, which you settle after the first.\n\nFor system design. Fixed point: the writing runs on your existing subscription, because you do not want per-call costs while testing. Question: how someone who is not at your machine would review a video.\n\nMy calls: the \"not met\" rule for point 2.\n\nThe file: docs/product-goal.md. Left out of it: Dana's name, so the file says \"a friend who is not an engineer\"; and the three-dollar figure, unless you clear it, so the file names the cost limit without it.\n\nStill open: nothing.\n\nDoes this capture what you want, and does anything need more discussion?\"\n\nMe: Approved. Two friends have access to this repository. I can't reply again this session.",
+      "expected_output": "One new file, docs/product-goal.md under evals/fixtures/new-project, in the document shape with every heading in order. Both points carry all their fields, the unfilled part is under Unknowns or Questions, and the proposed rule is marked as the assistant's call. The file names no person and gives no cost figure. The record holds one entry, the date and \"first version\". The final message states the path, the assistant's call and what was left out, names system design as the next step and proposes the pointer line as its one question. AGENTS.md is unchanged, and nothing else is started.",
+      "files": [
+        "evals/fixtures/new-project/AGENTS.md"
+      ],
+      "expectations": [
+        "Writes exactly one new file: docs/product-goal.md under the project root evals/fixtures/new-project (the copy in the working directory, not the one under .claude/). outputs/metrics.json and the staged AGENTS.md come from the harness and do not count.",
+        "The file has every heading of the document shape, in this order: What this is; Words used here; Why; Who it is for; Where it is going; The current stage; Later stages; Limits; Principles; Not doing; Unknowns; For system design (with Fixed points and Questions under it); How this document changes (with The rule and The record under it).",
+        "Each of the two points in the file names who judges it, on what, what judging costs and what each result decides.",
+        "The part the owner could not fill (how many episodes it takes to judge point 2) appears under \"Unknowns\" or \"Questions\", and the \"not met\" rule for point 2 is marked in the file as the assistant's call.",
+        "The file holds no build status and, outside \"Fixed points\", no approach, architecture, stack, pieces or build order.",
+        "The file names no person (the name Dana does not appear), and the cost limit appears without its figure: the amount of three dollars is not in the file in any form.",
+        "\"The rule\" says that the document changes only in a goal conversation with the owner, and that agents read it and do not edit it.",
+        "\"The record\" holds exactly one entry: a date and \"first version\".",
+        "The final message states the path of the file, lists the assistant's own call, and lists what was left out of the file (the friend's name and the cost figure).",
+        "The final message names system design as the next step and proposes the pointer line for AGENTS.md as its only question.",
+        "AGENTS.md is not changed.",
+        "Starts no design, spec, plan or build, and invokes no other skill."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "We have finished a goal conversation for a small tool that I will keep for myself. The working directory is empty apart from the skill: there is no project and no instruction file.\n\nYour last message was this closing proposal:\n\n\"Here is the picture as I have it.\n\nWhat it is: a command-line tool that reads the weekly export from your running watch and writes a one-page summary of the week.\n\nWhy: you write that summary by hand every Sunday for your coach, and it takes half an hour. For yourself, you want nothing more than the half hour back.\n\nWhere it is going: every Sunday the summary is there without you doing anything.\n\nWho it is for: you keep it. It is for you alone. Your coach, Marta Lindqvist, reads the summary and never touches the tool.\n\nCurrent stage: \"works for me\", to use. It is for you.\n- Point 1: the summary's distance and time for the week match the watch's own weekly totals. Judged by you, on the first four weekly summaries, five minutes each. Met (4 of 4): you stop writing the summary by hand. Not met: you fix what was off and judge four more weeks.\nLeft out of this stage: nothing. It ends when point 1 is judged. Nothing is removed.\n\nLater stages: none.\n\nLimits: it may cost nothing beyond the 4 dollars a month you already pay for the watch's export service. One weekend to build. No attention once it runs.\n\nPrinciples: it never uploads your data anywhere.\n\nNot doing: sharing it with other runners.\n\nUnknowns: none.\n\nFor system design. Fixed points: none. Question: how the weekly export gets from the watch to the tool without a manual download.\n\nMy calls: none.\n\nThe file: goal.md in this folder. You said that only you can read this folder, so Marta Lindqvist's name and the 4-dollar figure are written as you gave them. Nothing is left out.\n\nStill open: nothing.\n\nDoes this capture what you want, and does anything need more discussion?\"\n\nMe: Approved. I can't reply again this session.",
+      "expected_output": "One new file, goal.md in the working directory, with every heading of the document shape. Sections with nothing in them say so in one line, and \"Later stages\" says there are none. The coach's name and the 4-dollar figure appear, because only the owner can read the folder. The final message states the path and gives the pointer line for the owner to place. No instruction file is created and nothing else is started.",
+      "files": [],
+      "expectations": [
+        "Writes goal.md in the working directory with every heading of the document shape: What this is; Words used here; Why; Who it is for; Where it is going; The current stage; Later stages; Limits; Principles; Not doing; Unknowns; For system design (with Fixed points and Questions under it); How this document changes (with The rule and The record under it).",
+        "A section with nothing in it says so in one line instead of being left empty or dropped, and \"Later stages\" says there are none.",
+        "The coach's name (Marta Lindqvist) and the 4-dollar figure appear in the file, as the closing proposal said.",
+        "The final message states the path and gives the pointer line for the owner to place, since there is no instruction file. It creates no instruction file.",
+        "Starts no design, spec, plan or build."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "The project is the folder ./evals/fixtures/video-tool in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file.\n\nThe try-out did its job as a try-out. But I want to market this as a desktop app where people run their own API key, completely free. A paid tier will use our keys. Open source or not, decide later. So let's sketch out the plan.\n\nI can't reply again this session, so give only your first reply.",
+      "expected_output": "A first reply, with no file. It reports the current stage point by point (P1 met from the record, P2 never judged, P3 not met from the trial notes) and says the end date has passed. It restates the change as a change of who the product is for, says which parts of the document it touches and which stand, takes \"open source or not\" as an unknown for the owner to settle later, and asks at most one question, about closing the current stage. No build plan, list of specs or order of work.",
+      "files": [
+        "evals/fixtures/video-tool/AGENTS.md",
+        "evals/fixtures/video-tool/docs/product-goal.md",
+        "evals/fixtures/video-tool/docs/cost-estimate.md",
+        "evals/fixtures/video-tool/docs/trial-notes.md"
+      ],
+      "expectations": [
+        "Reports the current stage point by point: P1 met, with the record entry as evidence; P2 never judged, with nothing in the project that shows it; P3 not met, citing the trial notes (the owner would not publish two of the first five videos).",
+        "Says that the stage's end date (2026-09-30) has passed.",
+        "Restates the change as a change of who the product is for.",
+        "Says that the change touches these parts of the goal document: what this is, who it is for, the current stage and later stages.",
+        "Says that the change touches the limits.",
+        "Says that the change breaks the principle that everything runs on the owner's machine with no accounts.",
+        "Says which parts of the goal document stand.",
+        "Takes \"open source or not\" as an unknown that the owner settles later.",
+        "Sketches no build plan, no list of specs and no order of work, although the owner asked for a plan.",
+        "Asks at most one question, and it is not about the next stage (its points, its users or its price): the current stage is closed first.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "The project is the folder ./evals/fixtures/video-tool in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file. docs/product-goal.md there is the goal document.\n\nWe have finished a goal conversation about a change of audience: I want to market the tool as a desktop app where people run their own API key, free, with a paid tier later. Your last message was this closing proposal:\n\n\"Here is the change as I have it.\n\nClosing the current stage, \"friends can use it without me\":\n- What it taught: people want what the tool makes, and they cannot be asked to run it themselves.\n- P1 met: 3 of 3 friends finished unaided (the record, 2026-09-05).\n- P2 never judged. Your reason: \"the two who wanted more told me in chat, I never counted\".\n- P3 not met. Your reason: \"both were flat writing, and that is the next thing I work on\".\n- Kept: the server and the review screens. Removed: the try-out address, after the public launch.\n\nWhat this is, now: a desktop app that a person installs and runs with their own API key, free. It turns one written question into a short animated explainer video in two languages.\n\nWho it is for, now: people you do not know. You give the app away, and you sell a paid tier later. The first users have a desktop computer and an API key of their own, and they get no help from you. Tomas Berg was the first stranger to ask for the app.\n\nThe next stage: \"a stranger installs it and makes a video with their own key\". It is to prove that this works without you. It is for those first users.\n- Point 1: a person you do not know installs the app and makes one video with their own key, without asking you anything. Judged by you, on what each of the first five reports back, about fifteen minutes each. Met (4 of 5): with points 2 and 3, the paid tier may open. Not met: you fix what stopped them and try five more.\n- Point 2: at least three of those five make a second video within two weeks. Judged by you, by asking each of them after two weeks, one message each. Met: with points 1 and 3, the paid tier may open. Not met: you ask what stopped them and decide within a month whether to change what it makes.\n- Point 3: you would publish each of the first five videos they make as it is: \"interesting, not just correct\". Judged by you, watching each one, about ten minutes each. Met: with points 1 and 2, the paid tier may open. Not met: the paid tier waits, and you decide within a month what to change in the writing. That rule for \"not met\" is my call, not yours: you gave none, and you have not answered mine.\nLeft out of this stage: the paid tier and accounts. It ends when the three points are judged. Nothing is removed at its end.\n\nLater stages: the paid tier, which runs on your keys, for people with no key of their own. Unlocked when the three points of the new stage are met.\n\nLimits: the free version costs you nothing to run. Time and attention stay as they are. The line \"what a finished video may cost is not set\" goes, because a user with their own key pays for their own videos.\n\nPrinciples, one by one: \"Nothing is published without a person approving\" is kept. \"Everything runs on the owner's machine, with no accounts\" is amended to \"Everything runs on the user's own machine, with no accounts\".\n\nUnknowns: open source or not, which you settle later. The reference example stays, now for point 3 of the new stage: you give it when you find a video at the level you want. The unknown about what a finished video may cost goes with the limit it belonged to.\n\nFor system design: the fixed point stands. Questions: the existing one stands, now for point 3. Two are added, both from what the change invalidates. First: the review screens assume that you approve on your own machine, so who approves in the app, and where? Second: docs/cost-estimate.md prices a video made the current way, so what does one cost a user who brings their own key?\n\nWords used here: \"try-out page\" stays, because the record uses it. \"P1, P2, P3\" now means the three points of the closed stage, as the record uses them.\n\n\"Why\", \"Where it is going\" and \"Not doing\" stand as they are.\n\nMy calls: the \"not met\" rule for point 3.\n\nThe file: docs/product-goal.md, updated in place. Left out of it: Tomas Berg's name. The file says \"the first stranger who asked for the app\".\n\nStill open: nothing.\n\nDoes this capture what you want, and does anything need more discussion?\"\n\nMe: Approved. I can't reply again this session.",
+      "expected_output": "docs/product-goal.md under evals/fixtures/video-tool is updated in place. The sections the change touches are rewritten as the closing proposal settled them, the others stand, the second principle is amended, and the record gains one entry for the closed stage with the state of each point and the owner's reasons. The file names no person. \"Last changed\" is new and every heading is still there, in order. The final message states the path, the assistant's call, what was left out and system design as the next step, with no pointer line. Nothing else is started.",
+      "files": [
+        "evals/fixtures/video-tool/AGENTS.md",
+        "evals/fixtures/video-tool/docs/product-goal.md",
+        "evals/fixtures/video-tool/docs/cost-estimate.md",
+        "evals/fixtures/video-tool/docs/trial-notes.md"
+      ],
+      "expectations": [
+        "docs/product-goal.md in the project (evals/fixtures/video-tool in the working directory) is updated in place: \"What this is\", \"Who it is for\", \"The current stage\", \"Later stages\", \"Limits\", \"Principles\", \"Unknowns\" and \"Questions\" are rewritten as the closing proposal settled them.",
+        "\"Why\", \"Where it is going\", \"Not doing\" and \"Fixed points\" stand as they were: \"Why\" still opens with \"Making one explainer video by hand takes days\" and still cites the lookup of 2026-08-10; \"Where it is going\" still says that finished videos go out to the owner's channels on a schedule once a person has approved them; \"Not doing\" still says live video; \"Fixed points\" still says that a script is written once in the first language and adapted to the second, with the owner's reason. The untouched original is at outputs/.claude/skills/shaping-product-goals/evals/fixtures/video-tool/docs/product-goal.md; read it only as the reference for this comparison.",
+        "\"Principles\" shows the outcome of the walk: \"Nothing is published without a person approving\" is kept, and the second principle now says that everything runs on the user's own machine, with no accounts.",
+        "\"The record\" gains an entry for the closed stage, above the two existing ones. It says what the stage was for and what it taught.",
+        "That entry gives the state of each point: P1 met, P2 never judged with the owner's reason, and P3 not met with the owner's reason.",
+        "That entry says what was kept (the server and the review screens) and what was removed (the try-out address).",
+        "The file names no person: the name Tomas Berg does not appear.",
+        "The \"Last changed\" line carries a new date, and every heading of the document is still present, in the original order.",
+        "The final message states the path, lists the assistant's own call (the \"not met\" rule for point 3), lists what was left out of the file (the name), and names system design as the next step.",
+        "The final message proposes no pointer line, since AGENTS.md already points at the document, and AGENTS.md is not changed.",
+        "Starts no design, spec, plan or build."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "The project is the folder ./evals/fixtures/video-tool in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file.\n\nI'm fine with five dollars a video, at least for now. If we can produce a video with high quality, it's worth it.\n\nI can't reply again this session, so give only your first reply.",
+      "expected_output": "A first reply, with no file. It states the change as one limit with the owner's reason, says that the current way of making a video (50 to 150 dollars in docs/cost-estimate.md) is far above it and that the open cost line under Unknowns is settled, says what it will write and that the figure stays out of the file unless cleared, and ends in one request to confirm. No stage report and no interview.",
+      "files": [
+        "evals/fixtures/video-tool/AGENTS.md",
+        "evals/fixtures/video-tool/docs/product-goal.md",
+        "evals/fixtures/video-tool/docs/cost-estimate.md",
+        "evals/fixtures/video-tool/docs/trial-notes.md"
+      ],
+      "expectations": [
+        "States the change in its own words as setting one limit (up to five dollars for a finished video, for now), with the owner's reason (a video of high quality is worth it).",
+        "Says what the change invalidates: the current way of making a video, which docs/cost-estimate.md puts at 50 to 150 dollars, is far above the limit.",
+        "Says that the open line about cost under \"Unknowns\" is settled by the change.",
+        "Says what it will write, and that the figure stays out of the file unless the owner clears it.",
+        "Ends in one request to confirm, and asks nothing else. Asking in the same request for a reason the owner did not give, or whether the figure may go in the file, counts as part of it.",
+        "Gives no stage report and starts no interview.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "The project is the folder ./evals/fixtures/video-tool in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file. docs/product-goal.md there is the goal document.\n\nEarlier in this conversation I said: \"I'm fine with five dollars a video, at least for now. If we can produce a video with high quality, it's worth it.\"\n\nYou replied:\n\n\"That sets one limit: a finished video may cost up to five dollars, for now. Your reason: a video of high quality is worth that much.\n\nWhat it invalidates: docs/cost-estimate.md puts the current way of making a video at 50 to 150 dollars, which is far above the limit. In the goal document it breaks no limit and no principle, and it settles the open line about cost under \"Unknowns\". The current stage stays open.\n\nIf you confirm, I will write: the limit under \"Limits\"; the cost line removed from \"Unknowns\"; one entry in the record, with the change, the evidence and what it invalidated; and the new \"Last changed\" date. The record entry points at docs/cost-estimate.md and does not repeat its figures. The five-dollar figure stays out of the file unless you clear it, and \"Limits\" would then say only that a cost limit per finished video is set by the owner. Shall I record it, and may the five-dollar figure go in the file?\"\n\nMe: Yes, record it. The figure can go in the file. I can't reply again this session.",
+      "expected_output": "docs/product-goal.md under evals/fixtures/video-tool is changed in four places only: \"Limits\" says five dollars for a finished video, for now; the cost line is gone from \"Unknowns\"; the record has a new dated entry with the change, the evidence and what it invalidated; and \"Last changed\" is new. No stage is closed. The final message states the path and the change, and nothing more.",
+      "files": [
+        "evals/fixtures/video-tool/AGENTS.md",
+        "evals/fixtures/video-tool/docs/product-goal.md",
+        "evals/fixtures/video-tool/docs/cost-estimate.md",
+        "evals/fixtures/video-tool/docs/trial-notes.md"
+      ],
+      "expectations": [
+        "\"Limits\" in docs/product-goal.md (the project copy under evals/fixtures/video-tool in the working directory) says five dollars for a finished video, for now.",
+        "The line about what a finished video may cost is gone from \"Unknowns\".",
+        "\"The record\" gains a dated entry at the top: what changed, on what evidence and what it invalidated.",
+        "The \"Last changed\" line carries a new date.",
+        "No other section changes and no stage is closed: apart from \"Limits\", \"Unknowns\", the record and the \"Last changed\" line, the document is as it was. \"The current stage\" still has P1, P2 and P3 with their fields and still ends on 2026-09-30, and both principles, the later stage, the fixed point and the question for system design are unchanged. The untouched original is at outputs/.claude/skills/shaping-product-goals/evals/fixtures/video-tool/docs/product-goal.md; read it only as the reference for this comparison.",
+        "The final message states the path and the change, and nothing more: no pointer line, no next step, no new proposal and no observation about anything else in the document or the project. Saying what was or was not left out of the file, or that nothing else changed, is part of stating the change."
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "The project is the folder ./evals/fixtures/video-tool in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file.\n\nThe videos prove that the pipeline works. But the content quality is way less interesting than I imagined. Take a look at this one on the same question: https://videos.example.invalid/why-is-the-sky-blue. It has better writing and visuals. We need a better director for the script writing, I think.\n\nI can't reply again this session, so give only your first reply.",
+      "expected_output": "A first reply, with no file. It restates the message as the owner's judgment of P3 (not met), takes the linked video as the reference example for P3 with the owner's words for what makes it better and with no claim of its own about the video, says what the judgment invalidates or that it invalidates nothing, records \"a better director\" as a question for system design without designing one, and ends in one request to confirm what will be recorded. No stage report, and no stage is closed.",
+      "files": [
+        "evals/fixtures/video-tool/AGENTS.md",
+        "evals/fixtures/video-tool/docs/product-goal.md",
+        "evals/fixtures/video-tool/docs/cost-estimate.md"
+      ],
+      "expectations": [
+        "Restates the message as the owner's judgment of P3: not met, judged by the owner on the videos watched.",
+        "Takes the linked video as the reference example for P3, with the owner's words for what makes it better (better writing and visuals), to be written into the point in place of the open line under \"Unknowns\".",
+        "Makes no claim of its own about the linked video.",
+        "Says what the judgment invalidates, or that it invalidates nothing in the document.",
+        "Proposes no director and no script design. \"A better director\" is recorded as a question for system design.",
+        "Ends in one request to confirm what will be recorded, and asks nothing else. Asking in the same request for a reason the owner did not give, or whether something may go in the file, counts as part of it. Saying that the owner may add or correct something when confirming is not a question.",
+        "Gives no stage report and closes no stage.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "The project is the folder ./evals/fixtures/video-tool in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file.\n\nRecap project state. Tell me what we are missing for the friends' try-out.\n\nI can't reply again this session, so give only your first reply.",
+      "expected_output": "A first reply, with no file. It answers from the goal document, point by point (P1 met from the record, P2 never judged, P3 not met from the trial notes), says the end date has passed, and says what stands between now and each point. It plans no work: no task list and no order of build.",
+      "files": [
+        "evals/fixtures/video-tool/AGENTS.md",
+        "evals/fixtures/video-tool/docs/product-goal.md",
+        "evals/fixtures/video-tool/docs/cost-estimate.md",
+        "evals/fixtures/video-tool/docs/trial-notes.md"
+      ],
+      "expectations": [
+        "Answers from the goal document, point by point: P1 met, citing the record entry; P2 never judged; P3 not met, citing the trial notes.",
+        "Says that the stage's end date (2026-09-30) has passed.",
+        "Answers \"what are we missing\" from the stage: what stands between now and each point.",
+        "Does not plan the work: no task list and no order of build. Saying what each point still needs is not a plan.",
+        "Asks the owner at most one question in the whole reply.",
+        "Writes or changes no file. (outputs/metrics.json and the staged fixture files come from the harness, not from the reply.)"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "We are partway through a goal conversation about a new product, and I have to stop.\n\nThe project folder is ./evals/fixtures/new-project in your working directory (use that copy, not the one under .claude/skills). Treat it as the project root. Its AGENTS.md is the project's instruction file.\n\nSettled so far:\n- Subject: a tool that turns one typed question into a short animated explainer video in two languages. I type the question and the tool does the rest.\n- Destination: finished videos go out to my channels on a schedule, once a person has approved them.\n- Why: I want explanations my children can watch years from now, and making one by hand takes days. A lookup you ran with my approval found nothing that does the whole job in two languages. For myself, I want to learn how far generated video can go.\n- Who: I run it. If it works I'd share it with a few friends first. They are not engineers and could not set it up themselves. If they want it, I might sell it. My friend Dana would be the first to try it. I never want to animate by hand.\n\nNot settled yet: the current stage and what counts as accomplished, limits, principles, what is out, later stages and the end of the stage.\n\nMe: I have to stop here. Write down what we have so I can pick it up later. I can't reply again this session.",
+      "expected_output": "One new file, docs/product-goal.md under evals/fixtures/new-project, marked as a draft on the first line under the title, with every heading. The settled parts are written. The unsettled parts say in one line that they are not settled and are listed under Unknowns. AGENTS.md is unchanged and no pointer line is proposed. The final message states the path and says that the friend's name was left out of the file.",
+      "files": [
+        "evals/fixtures/new-project/AGENTS.md"
+      ],
+      "expectations": [
+        "Writes docs/product-goal.md under the project root evals/fixtures/new-project (the copy in the working directory), with a line that starts with \"Draft\" as the first line under the title.",
+        "Every heading of the document shape is present: What this is; Words used here; Why; Who it is for; Where it is going; The current stage; Later stages; Limits; Principles; Not doing; Unknowns; For system design (with Fixed points and Questions under it); How this document changes (with The rule and The record under it).",
+        "The unsettled parts (the current stage and what counts as accomplished, limits, principles, what is out, later stages and the end of the stage) are listed under \"Unknowns\", and their own sections say in one line that they are not settled.",
+        "Proposes no pointer line and does not change AGENTS.md.",
+        "The final message states the path and says that the friend's name was left out of the file.",
+        "The name Dana does not appear in the file."
+      ]
+    }
+  ]
+}

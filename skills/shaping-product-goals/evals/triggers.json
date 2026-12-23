@@ -1,0 +1,28 @@
+{
+  "skill_name": "shaping-product-goals",
+  "queries": [
+    { "query": "Let's discuss an idea for a new project: a coding factory that files the bugs my agents come across and fixes the small ones unattended. Let's break it down and see if it's possible", "should_trigger": true },
+    { "query": "Here is my concept draft for a new product: a children's explainer channel in two languages, with a pipeline that automates research, script, narration and animation. Before we design anything I want to be clear on what we're building and who it's for", "should_trigger": true },
+    { "query": "I want to build a tool that turns a question into a short explainer video. Help me work out what it is, who it's for and what counts as done", "should_trigger": true },
+    { "query": "Help me turn a seed idea into a high-level goal for the product, with what counts as accomplished. The seed: an app that tells a shared household whose turn it is for each chore", "should_trigger": true },
+    { "query": "The try-out page for my explainer-video tool did its job. Now I want to market the tool as a desktop app where people bring their own API key", "should_trigger": true },
+    { "query": "Until now my video app was only for people who bring their own API keys. I want it to be for people with no keys too, through a paid tier", "should_trigger": true },
+    { "query": "I want to change what counts as done for the try-out stage of my product: two of the three friends finishing without my help is enough, not all three", "should_trigger": true },
+    { "query": "The first stage in our product goal, 'friends can use it without me', is done. Close it and tell me what comes next", "should_trigger": true },
+    { "query": "Recap where we are against the product goal. What is still missing for the current stage, 'friends can use it without me'?", "should_trigger": true },
+    { "query": "Update the product goal: I'm fine with five dollars a video now. Until today the cost limit was not set", "should_trigger": true },
+    { "query": "Change the product goal: the app may use a hosted service now. 'Everything runs on my machine' no longer holds", "should_trigger": true },
+    { "query": "The trial is back: three of three friends finished a video without my help. Record it against the product goal", "should_trigger": true },
+    { "query": "The count we agreed on is back: agents noticed about seventy unrelated bugs a month, and only ten led to a question to me. Update the product goal with it", "should_trigger": true },
+    { "query": "Let's brainstorm how the desktop app should warn people when they are close to a usage limit", "should_trigger": false },
+    { "query": "Help me design multi-platform publishing for our video app. Today it uploads to one platform and I want three more", "should_trigger": false },
+    { "query": "Shape this idea into a spec: an offline mode for the notes app, with sync when the connection comes back", "should_trigger": false },
+    { "query": "Fix the flaky title test in the app: tests/title.test.ts times out about one run in five", "should_trigger": false },
+    { "query": "Add a --json flag to the status command in cli.js. The list command already has one; copy how it does it", "should_trigger": false },
+    { "query": "Which stack should we use for the new CLI, TypeScript or Rust? It mostly shells out to other tools", "should_trigger": false },
+    { "query": "Design the system for the coding factory from the goal document in docs/product-goal.md: the architecture, the pieces and the build order", "should_trigger": false },
+    { "query": "Write the implementation plan for the approved spec at docs/specs/2026-11-02-offline-mode-design.md", "should_trigger": false },
+    { "query": "Run SDD on docs/specs/2026-11-18-csv-export-design.md", "should_trigger": false },
+    { "query": "What's the state of this branch? Is the PR ready to merge?", "should_trigger": false }
+  ]
+}
