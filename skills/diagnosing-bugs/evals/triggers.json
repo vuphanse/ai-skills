@@ -1,0 +1,101 @@
+{
+  "skill_name": "diagnosing-bugs",
+  "queries": [
+    {
+      "query": "Debug this: the checkout total is off by a cent on orders with three or more items. Find the root cause.",
+      "should_trigger": true
+    },
+    {
+      "query": "Why does the nightly sync job hang at 02:00 every Sunday? Look into it and tell me what's going on.",
+      "should_trigger": true
+    },
+    {
+      "query": "test_refund_rounding fails on my machine but passes in CI. Investigate.",
+      "should_trigger": true
+    },
+    {
+      "query": "Write a bug report for this: the settings page shows a blank screen after you change the language to German.",
+      "should_trigger": true
+    },
+    {
+      "query": "Users say the search returns nothing for words with accents. Find out why and write it up so the bugfix workflow can take it.",
+      "should_trigger": true
+    },
+    {
+      "query": "Something is leaking memory in the worker, it gets killed every few hours. Can you dig into the cause?",
+      "should_trigger": true
+    },
+    {
+      "query": "Fix this bug: uploads over 10 MB fail with a 500 and I have no idea why.",
+      "should_trigger": true
+    },
+    {
+      "query": "The app crashes on launch for some Android 12 users. Here's the stack trace. What's the root cause?",
+      "should_trigger": true
+    },
+    {
+      "query": "Look into why the invoice PDF has the wrong date for customers in Sydney, then draft the bug report for the factory to pick up.",
+      "should_trigger": true
+    },
+    {
+      "query": "This endpoint started returning 403 for admins after yesterday's deploy. Diagnose it before we hand it to a workflow.",
+      "should_trigger": true
+    },
+    {
+      "query": "Our CI build is flaky: the integration suite fails maybe one run in five. Investigate what's causing it.",
+      "should_trigger": true
+    },
+    {
+      "query": "I get 'TypeError: undefined is not a function' when I click Save on the profile form. Debug and fix it.",
+      "should_trigger": true
+    },
+    {
+      "query": "Run bugfix on docs/bugs/2026-03-02-last-page-missing.md",
+      "should_trigger": false
+    },
+    {
+      "query": "Start the complex-bug-fixing workflow with the bug report at docs/bug.md",
+      "should_trigger": false
+    },
+    {
+      "query": "Brainstorm how we should redesign the search feature so it handles accents and typos.",
+      "should_trigger": false
+    },
+    {
+      "query": "Add a dark mode toggle to the settings page.",
+      "should_trigger": false
+    },
+    {
+      "query": "Change the request timeout in config.py from 10 to 30 seconds.",
+      "should_trigger": false
+    },
+    {
+      "query": "Review this pull request for bugs before I merge it.",
+      "should_trigger": false
+    },
+    {
+      "query": "Rename the function get_usr to get_user everywhere.",
+      "should_trigger": false
+    },
+    {
+      "query": "Write unit tests for the slugify module.",
+      "should_trigger": false
+    },
+    {
+      "query": "What's the status of the bugfix run on the pagination issue?",
+      "should_trigger": false
+    },
+    {
+      "query": "Explain how the retry logic in send.py works.",
+      "should_trigger": false
+    },
+    {
+      "query": "Write the implementation plan for the approved spec in docs/specs/export-v2.md",
+      "should_trigger": false
+    },
+    {
+      "query": "Update the README to document the new export cap.",
+      "should_trigger": false
+    }
+  ]
+}

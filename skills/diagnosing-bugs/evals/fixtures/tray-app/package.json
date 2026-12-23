@@ -1,0 +1,7 @@
+{
+  "name": "timer-tray",
+  "version": "1.4.2",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --mac" },
+  "devDependencies": { "electron": "^31.0.0", "electron-builder": "^24.13.0" }
+}
