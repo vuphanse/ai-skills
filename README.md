@@ -2,8 +2,8 @@
 
 Personal agent-skill corpus — the aggregation point for the skills I
 maintain and install into my agent providers (`~/.claude/skills` and
-friends): twenty skills, each a `skills/<name>/SKILL.md` with its references and evals.
-Seven are owned here; thirteen are owned upstream and mirrored here —
+friends): twenty-one skills, each a `skills/<name>/SKILL.md` with its references and evals.
+Eight are owned here; thirteen are owned upstream and mirrored here —
 `authoring-skills` and `using-shakespii` in
 [ai-shakespii](https://github.com/vuphanse/ai-shakespii), and the ten
 `ai-whisper-*` skills plus `writing-implementation-plans` in

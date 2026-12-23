@@ -2,10 +2,11 @@
 
 ## What this does
 
-Three skills cover the work that comes before a build: one turns a seed idea
-into a goal document for the whole product, one turns an idea for one piece
-into an approved spec, and one turns an approved spec into an implementation
-plan a builder can follow. None needs ai-whisper or any other skill;
+Four skills cover the work that comes before a build or a fix: one turns a
+seed idea into a goal document for the whole product, one turns an idea for
+one piece into an approved spec, one turns an approved spec into an
+implementation plan a builder can follow, and one turns a bug into a report
+a bug-fixing run can take. None needs ai-whisper or any other skill;
 they work together in an ordinary session and inside a workflow.
 
 ## How it works
@@ -36,10 +37,27 @@ they work together in an ordinary session and inside a workflow.
   coverage table that ties every spec requirement to a task and a test.
   The writer and the reviewer run the same checks
   (skills/writing-implementation-plans/references/checks.md).
+- **Diagnosing a bug.** `diagnosing-bugs` (v0.1.0) investigates a bug the
+  user brings and always ends in one bug report
+  (skills/diagnosing-bugs/SKILL.md:3,11-17). It reproduces before it names a
+  cause, and marks a cause "confirmed" only when an observation proves it;
+  a cause read from the code is "suspected"
+  (skills/diagnosing-bugs/SKILL.md:60-103;
+  skills/diagnosing-bugs/references/method.md:72). The report has fixed
+  headings and a status line that says whether the bug was reproduced and
+  whether the report is ready for an unattended run; a bug that cannot be
+  reproduced still gets a report
+  (skills/diagnosing-bugs/references/report.md:17-64;
+  skills/diagnosing-bugs/SKILL.md:105-109). It fixes the bug or opens an
+  issue only when the user asks, and never starts a workflow
+  (skills/diagnosing-bugs/SKILL.md:135-174).
 
 ## Maintainer notes
 
-- `shaping-product-goals` and `shaping-specs` originate here.
+- `shaping-product-goals`, `shaping-specs` and `diagnosing-bugs` originate
+  here.
+- The evals of `diagnosing-bugs` run code and need the same sandbox
+  (skills/diagnosing-bugs/README.md:38-40).
 - Run the evals of `shaping-product-goals` only in a sandbox: its trigger
   queries name files that do not exist, and a session with permission checks
   skipped may search the machine for them
