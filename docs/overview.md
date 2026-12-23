@@ -2,12 +2,12 @@
 
 ## What this does
 
-ai-skills is a personal corpus of nineteen agent skills — packaged instruction
+ai-skills is a personal corpus of twenty agent skills — packaged instruction
 sets that teach a coding agent a repeatable job. The corpus is the
 aggregation point for the skills the owner maintains and installs into
-their agent providers (`~/.claude/skills` and friends); all nineteen are
+their agent providers (`~/.claude/skills` and friends); all twenty are
 installed there, though not everything installed there comes from this
-repo. Six skills are owned here, and thirteen
+repo. Seven skills are owned here, and thirteen
 are mirrors owned upstream: two in ai-shakespii (see
 [skill-authoring](domains/skill-authoring.md)) and eleven in ai-whisper
 (the ten `ai-whisper-*` skills, see
@@ -32,13 +32,14 @@ domains, each with a page under `docs/domains/`:
 - **[skill-authoring](domains/skill-authoring.md)** — `authoring-skills` and
   `using-shakespii`, the tools that create and quality-gate the other
   skills.
-- **[spec-and-planning](domains/spec-and-planning.md)** — `shaping-specs`
-  and `writing-implementation-plans`, from an idea to an approved spec to
-  an implementation plan.
+- **[spec-and-planning](domains/spec-and-planning.md)** —
+  `shaping-product-goals`, `shaping-specs` and
+  `writing-implementation-plans`, from a seed idea to a product goal, to an
+  approved spec, to an implementation plan.
 
 What the corpus guarantees: every skill carries `version:` frontmatter
-(skills/*/SKILL.md), ships behavioral evals — three to eighteen per skill —
-plus a trigger-accuracy query set of at least sixteen queries (361 across
+(skills/*/SKILL.md), ships behavioral evals — three to twenty-two per skill —
+plus a trigger-accuracy query set of at least sixteen queries (384 across
 the corpus; skills/*/evals/evals.json, skills/*/evals/triggers.json), and
 the whole corpus lints clean against the shakespii anatomy contract.
 
@@ -51,7 +52,7 @@ and copied into a provider's skills directory only through
 `shakespii install`'s gate check — the commands live in
 [operations.md](operations.md). At runtime each agent provider reads the
 installed `SKILL.md` frontmatter description to decide when the skill
-fires; the body is the procedure the agent follows. How the nineteen skills
+fires; the body is the procedure the agent follows. How the twenty skills
 are laid out on disk is [architecture.md](architecture.md)'s story.
 
 ## Maintainer notes

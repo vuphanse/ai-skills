@@ -2,13 +2,29 @@
 
 ## What this does
 
-Two skills cover the work that comes before a build: one turns an idea into
-an approved spec, the other turns an approved spec into an implementation
-plan a builder can follow. Neither needs ai-whisper or any other skill;
+Three skills cover the work that comes before a build: one turns a seed idea
+into a goal document for the whole product, one turns an idea for one piece
+into an approved spec, and one turns an approved spec into an implementation
+plan a builder can follow. None needs ai-whisper or any other skill;
 they work together in an ordinary session and inside a workflow.
 
 ## How it works
 
+- **Shaping a product goal.** `shaping-product-goals` (v0.1.0) holds the
+  conversation between a seed idea and system design, and ends it in one
+  goal document: what is being built, for whom, what counts as accomplished
+  at each stage, and why (skills/shaping-product-goals/SKILL.md:3,11-17).
+  Every point of "accomplished" names who judges it, on what, at what cost,
+  and what each result decides. The skill offers checks that build nothing,
+  cheapest first, runs only the ones the owner approved, and never runs a
+  trial. It writes the document only after the owner approves, then stops
+  before any design (skills/shaping-product-goals/SKILL.md:104-142,188-198).
+  It also reopens an existing goal document when the audience, the offer, a
+  stage, a limit or a principle changes: a new audience, a new purpose for
+  the stage or its end closes the stage, and any other change amends one
+  section (skills/shaping-product-goals/references/second-way-in.md:32-56).
+  The document's headings are fixed
+  (skills/shaping-product-goals/references/goal-document.md:61-160).
 - **Shaping a spec.** `shaping-specs` (v0.1.0) holds a design conversation
   that stays open until the user approves closing, lays out every real
   decision with full option reasoning, then writes a spec or an idea note
@@ -23,7 +39,11 @@ they work together in an ordinary session and inside a workflow.
 
 ## Maintainer notes
 
-- `shaping-specs` originates here.
+- `shaping-product-goals` and `shaping-specs` originate here.
+- Run the evals of `shaping-product-goals` only in a sandbox: its trigger
+  queries name files that do not exist, and a session with permission checks
+  skipped may search the machine for them
+  (skills/shaping-product-goals/README.md:38-41).
 - [ai-whisper](https://github.com/ai-creed/ai-whisper) owns
   `writing-implementation-plans`, at
   `packages/cli/skills/writing-implementation-plans/`, because its SDD

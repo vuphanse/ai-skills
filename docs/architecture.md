@@ -2,7 +2,7 @@
 
 ## What this does
 
-One flat layout keeps nineteen independent skills uniform enough that a
+One flat layout keeps twenty independent skills uniform enough that a
 single toolchain can lint, test, and install any of them without
 per-skill configuration.
 
@@ -17,7 +17,7 @@ per-skill configuration.
   parts: skills/using-shakespii/.
 - **The frontmatter contract.** `SKILL.md` opens with YAML frontmatter
   declaring `name`, `description`, and `version` (skills/*/SKILL.md:2-4,
-  uniform across all nineteen). The description doubles as the trigger
+  uniform across all twenty). The description doubles as the trigger
   contract — it is the only text a provider reads when deciding whether
   the skill fires.
 - **Eval shape.** `evals/evals.json` is `{skill_name, evals: [...]}` —
