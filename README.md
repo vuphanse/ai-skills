@@ -5,7 +5,7 @@ maintain and install into my agent providers (`~/.claude/skills` and
 friends): twenty-one skills, each a `skills/<name>/SKILL.md` with its references and evals.
 Eight are owned here; thirteen are owned upstream and mirrored here —
 `authoring-skills` and `using-shakespii` in
-[ai-shakespii](https://github.com/vuphanse/ai-shakespii), and the ten
+[ai-shakespii](https://github.com/ai-creed/ai-shakespii), and the ten
 `ai-whisper-*` skills plus `writing-implementation-plans` in
 [ai-whisper](https://github.com/ai-creed/ai-whisper). All are maintained
 against the shakespii anatomy contract — linted, versioned, eval-backed, and installed through the gate,

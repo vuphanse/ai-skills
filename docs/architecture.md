@@ -26,7 +26,7 @@ per-skill configuration.
   should-not-fire queries measuring trigger accuracy. Fixture repos live
   under `evals/fixtures/` and are test material, not product surface.
 - **The QA boundary.** The anatomy contract itself lives outside this repo,
-  in the [shakespii](https://github.com/vuphanse/ai-shakespii) CLI
+  in the [shakespii](https://github.com/ai-creed/ai-shakespii) CLI
   (external-cli, installed at `~/.bun/bin/shakespii`). This repo holds no
   shakespii config file; the CLI's `--config` flag exists but is unused
   here.
