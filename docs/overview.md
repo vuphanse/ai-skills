@@ -62,6 +62,6 @@ are laid out on disk is [architecture.md](architecture.md)'s story.
   `62bd07e` ("chore: baseline — pristine installed skills", 2026-07-11) is
   the pristine pre-M5d-migration snapshot of the then-installed skills;
   every change since is a commit on top of it.
-- The corpus is personal, not published. Nothing here assumes an outside
-  consumer; see the audit ledger and stale-claim reports before treating
-  any skill as shareable.
+- The corpus is personal, but it has outside users: **creedify** installs nine of
+  the skills on other people's machines, from the latest commit on the default
+  branch. A change to one of those nine reaches them on their next run.

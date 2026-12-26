@@ -10,7 +10,8 @@ Eight are owned here; thirteen are owned upstream and mirrored here —
 [ai-whisper](https://github.com/ai-creed/ai-whisper). All are maintained
 against the shakespii anatomy contract — linted, versioned, eval-backed, and installed through the gate,
 never hand-copied. It serves one maintainer and the agents acting on their
-behalf; nothing here is published for outside consumption.
+behalf. [**creedify**](https://github.com/ai-creed/creedify) also installs nine of
+the skills on other people's machines, always from the latest commit here.
 
 Docs:
 
@@ -29,3 +30,9 @@ Docs:
   [spec-and-planning](docs/domains/spec-and-planning.md).
 - [Audit ledger](docs/audit-ledger.md) — every docs claim, its evidence,
   and the commit it was last verified at.
+
+## License
+
+[MIT](LICENSE). `ai-whisper-plan-execution` is ported from the superpowers
+project, whose MIT notice is in
+[its folder](skills/ai-whisper-plan-execution/LICENSE-superpowers).
